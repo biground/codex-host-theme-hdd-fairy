@@ -47,6 +47,12 @@ function copy(locale) {
     webHeroWatermarkDesc: zh ? '在 CH Web 新会话页展示 H.D.D 标志、网状球体与时段问候语。' : 'Show the H.D.D logo, wireframe sphere, and greeting on CH Web new sessions.',
     enableChatAnimatedAvatar: zh ? '对话气泡动态 Fairy 眼徽' : 'Animated Chat Fairy Avatar',
     enableChatAnimatedAvatarDesc: zh ? '仅对视口内连续回复的组尾气泡按需挂载轻量动态眼徽，滚出视口即释放。' : 'Mount a lightweight animated Fairy eye on visible tail assistant bubbles; unmounts offscreen.',
+    chatBubbleStyle: zh ? '聊天气泡样式' : 'Chat Bubble Style',
+    chatBubbleStyleDesc: zh ? '默认随预设明暗自动适配（深色用 TG 暗夜深灰、绳网用白卡），也可手动指定气泡配色。' : 'Auto-adapt to preset polarity (TG dark gray in dark presets, light card in Archive), or pick a fixed bubble palette.',
+    bubbleAuto: zh ? '自动适配（深灰 / 白卡）' : 'Auto (Dark Gray / Light)',
+    bubbleTgDark: zh ? 'TG 暗夜深灰' : 'TG Dark Gray',
+    bubbleTgTinted: zh ? 'TG 蓝灰夜色' : 'TG Night Blue',
+    bubbleClassic: zh ? 'ZZZ 经典蓝白' : 'ZZZ Classic',
     webUsagePanel: zh ? '显示新会话算力用量终端' : 'Show New-Session Usage Telemetry',
     webUsagePanelDesc: zh ? '在欢迎页上方显示绝区零风格 CodexHost 原生用量统计（概览 / 模型 / Harness / 配额）。' : 'Show the ZZZ-styled CodexHost usage telemetry bar & dashboard on new sessions.',
     webUsagePreset: zh ? '用量面板视觉预设' : 'Usage Panel ZZZ Style',
@@ -364,13 +370,20 @@ export async function mount(root, api) {
     )
     const panels = [
       ['panelShellEnabled', 'panelShellPreset', 'layout-sidebar', zh ? '侧栏、顶栏与全局浮层' : 'Sidebar, header & overlays'],
-      ['panelChatEnabled', 'panelChatPreset', 'message-square', zh ? '欢迎页、对话流与工具卡' : 'Welcome, conversation & tool cards', ['webHeroWatermark', 'enableChatAnimatedAvatar']],
+      ['panelChatEnabled', 'panelChatPreset', 'message-square', zh ? '欢迎页、对话流与工具卡' : 'Welcome, conversation & tool cards', ['chatBubbleStyle', 'webHeroWatermark', 'enableChatAnimatedAvatar']],
       ['panelComposerEnabled', 'panelComposerPreset', 'terminal', zh ? '输入舱、排队与审批问答' : 'Composer, queue & approvals'],
       ['panelRightbarEnabled', 'panelRightbarPreset', 'folder', zh ? '右侧边栏工作台' : 'Right sidebar workbench', ['webRightbarFilesEnhance']],
       ['panelSettingsEnabled', 'panelSettingsPreset', 'puzzle', zh ? '设置中心与插件管理' : 'Settings & plugin manager'],
       ['webUsagePanel', 'webUsagePreset', 'cpu', zh ? '新会话算力用量面板' : 'New-session usage panel', ['webUsageDefaultExpanded']],
     ]
+    const bubbleOptions = [
+      ['auto', t.bubbleAuto],
+      ['tg-dark', t.bubbleTgDark],
+      ['tg-tinted', t.bubbleTgTinted],
+      ['classic', t.bubbleClassic],
+    ]
     const subMeta = {
+      chatBubbleStyle: { label: t.chatBubbleStyle, desc: t.chatBubbleStyleDesc, icon: 'message-square', options: bubbleOptions },
       webHeroWatermark: { label: t.webHeroWatermark, desc: '', icon: '' },
       enableChatAnimatedAvatar: { label: t.enableChatAnimatedAvatar, desc: t.enableChatAnimatedAvatarDesc, icon: 'eye' },
       webRightbarFilesEnhance: { label: zh ? '增强文件树与文件详情' : 'Enhance file tree & details', desc: '', icon: '' },
@@ -404,9 +417,28 @@ export async function mount(root, api) {
       group.append(row)
       for (const subKey of subKeys ?? []) {
         const meta = subMeta[subKey]
-        const subRow = makeRow(meta.label, meta.desc, makeSwitch(settings[subKey], !settings.enableWebTheme || !settings[enabledKey], meta.label, () => {
-          void updateSettings({ [subKey]: !settings[subKey] }, t.saved)
-        }))
+        let control
+        if (meta.options) {
+          const subSelect = doc.createElement('select')
+          subSelect.className = 'hf-select'
+          subSelect.setAttribute('aria-label', meta.label)
+          subSelect.dataset.setting = subKey
+          subSelect.disabled = !settings.enableWebTheme || !settings[enabledKey]
+          for (const [value, text] of meta.options) {
+            const option = doc.createElement('option')
+            option.value = value
+            option.textContent = text
+            subSelect.append(option)
+          }
+          subSelect.value = settings[subKey]
+          subSelect.addEventListener('change', () => { void updateSettings({ [subKey]: subSelect.value }, t.saved) })
+          control = subSelect
+        } else {
+          control = makeSwitch(settings[subKey], !settings.enableWebTheme || !settings[enabledKey], meta.label, () => {
+            void updateSettings({ [subKey]: !settings[subKey] }, t.saved)
+          })
+        }
+        const subRow = makeRow(meta.label, meta.desc, control)
         subRow.dataset.setting = subKey
         if (meta.icon) subRow.querySelector('.hf-row-label')?.insertAdjacentHTML('afterbegin', renderHddIcon(meta.icon, { size: 15 }))
         group.append(subRow)

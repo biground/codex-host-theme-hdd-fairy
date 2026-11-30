@@ -95,6 +95,14 @@ ${R} [data-queue-dock] [data-submission-echo] { opacity:.72; }
 ${R} [data-queue-dock] [class*="_actions"] button { min-width:26px; min-height:26px; border:1px solid #ffffff30; border-radius:7px; background:#14151a; color:#f4f1e8; }
 ${R} [data-queue-dock] [class*="_actions"] button:last-child { color:var(--hf-composer-accent); border-color:var(--hf-composer-accent); }
 ${R} [data-queue-dock] [class*="_paused"] { background:#3a2414; color:#ffd026; }
+/* NativeCodexGoal bar (v0.30.0+ conversation.input.dock bar above composer). */
+${R} [data-conversation-content] section[class*="_bar"]:has(> [class*="_summary"] > [class*="_heading"]) { background:var(--hc-queue); border:1.5px solid var(--hf-composer-accent); border-left:3.5px solid var(--hf-composer-accent); border-radius:var(--hf-composer-radius-card); color:var(--hc-pop-ink); box-shadow:var(--hc-shadow); font-family:var(--hf-font-ui); }
+${R} [data-conversation-content] section[class*="_bar"][class*="_complete"]:has(> [class*="_summary"] > [class*="_heading"]) { background:var(--hc-dock-bg); border:1px solid var(--hc-dock-border); border-left:3px solid var(--hf-composer-accent); box-shadow:none; }
+${R} [data-conversation-content] section[class*="_bar"]:has(> [class*="_summary"] > [class*="_heading"]) :is([class*="_status"],[class*="_usage"],[class*="_hint"]) { color:var(--hc-pop-label); font-variant-numeric:tabular-nums; }
+${R} [data-conversation-content] section[class*="_bar"]:has(> [class*="_summary"] > [class*="_heading"]) [class*="_actions"] button { border:1px solid var(--hc-key-border); border-radius:8px 3px 8px 8px; background:var(--hc-key); color:var(--hc-key-ink); font-weight:700; }
+${R} [data-conversation-content] section[class*="_bar"]:has(> [class*="_summary"] > [class*="_heading"]) [class*="_actions"] button:hover:not(:disabled) { border-color:var(--hf-composer-accent); color:var(--hf-composer-accent); }
+${R} [role="dialog"] label[class*="_editor"] textarea { background:var(--hc-well); color:var(--hc-pop-ink); border:1.5px solid var(--hc-key-border); border-radius:9px 3px 9px 9px; caret-color:var(--hf-composer-accent); }
+${R} [role="dialog"] label[class*="_editor"] textarea:focus-visible { border-color:var(--hf-composer-accent); outline:2px solid var(--hf-composer-accent); outline-offset:2px; }
 /* Non-portal command and reference menu. */
 ${R} [data-trigger-menu] { z-index:120; max-height:400px; background:var(--hc-menu); color:#f4f1e8; border:1px solid var(--hf-composer-accent); border-top:3px solid var(--hf-composer-accent); border-radius:14px; box-shadow:0 -12px 32px #000a; }
 ${R} [data-trigger-menu] :is([class*="_search"], [class*="_searchRow"]) { background:#0b0c0f; border:1px solid #2d2e36; border-radius:9px; }

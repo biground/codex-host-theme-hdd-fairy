@@ -11,6 +11,7 @@ export const BOOT_DURATION_MS = 14530
 
 export const VALID_PRESETS = Object.freeze(['amber', 'street', 'archive'])
 export const VALID_PANEL_PRESETS = Object.freeze(['follow', ...VALID_PRESETS])
+export const VALID_CHAT_BUBBLE_STYLES = Object.freeze(['auto', 'tg-dark', 'tg-tinted', 'classic'])
 export const PANEL_KEYS = Object.freeze(['shell', 'chat', 'composer', 'rightbar', 'settings', 'usage'])
 export const USAGE_PRESETS = VALID_PRESETS
 
@@ -23,6 +24,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   enableMotionJuice: true,
   webHeroWatermark: true,
   enableChatAnimatedAvatar: true,
+  chatBubbleStyle: 'auto',
   webUsagePanel: true,
   webUsagePreset: 'follow',
   webUsageDefaultExpanded: false,
@@ -46,6 +48,7 @@ export function normalizeSettings(raw) {
   const eyeSize = Number.isFinite(num) ? Math.min(168, Math.max(72, Math.round(num / 4) * 4)) : DEFAULT_SETTINGS.eyeSize
   return Object.fromEntries(Object.entries(DEFAULT_SETTINGS).map(([key, fallback]) => {
     if (key === 'eyeSize') return [key, eyeSize]
+    if (key === 'chatBubbleStyle') return [key, VALID_CHAT_BUBBLE_STYLES.includes(src[key]) ? src[key] : fallback]
     const valid = key.endsWith('Preset')
       ? (key === 'globalPreset' ? VALID_PRESETS : VALID_PANEL_PRESETS).includes(src[key])
       : typeof src[key] === 'boolean'
@@ -57,6 +60,12 @@ export function normalizeSettings(raw) {
 export function resolvePanelPreset(settings, panelKey) {
   const key = panelKey === 'usage' ? 'webUsagePreset' : `panel${panelKey[0].toUpperCase()}${panelKey.slice(1)}Preset`
   return settings[key] === 'follow' ? settings.globalPreset : settings[key]
+}
+
+export function resolveChatBubbleStyle(settings) {
+  const style = settings?.chatBubbleStyle
+  if (style && style !== 'auto' && VALID_CHAT_BUBBLE_STYLES.includes(style)) return style
+  return resolvePanelPreset(settings, 'chat') === 'archive' ? 'classic' : 'tg-dark'
 }
 
 export function isZhLocale(locale) {

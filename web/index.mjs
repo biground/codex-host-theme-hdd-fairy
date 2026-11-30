@@ -5,6 +5,7 @@ import {
   hddWelcomeLine,
   normalizeSettings,
   PANEL_KEYS,
+  resolveChatBubbleStyle,
   resolvePanelPreset,
 } from '../shared/fairy-core.mjs'
 import { mountUsagePanel } from './usage-panel.mjs'
@@ -77,10 +78,16 @@ export async function activate(api) {
         root.removeAttribute(`data-hf-preset-${panel}`)
       }
     }
+    if (settings.enableWebTheme && settings.panelChatEnabled) {
+      root.setAttribute('data-hf-chat-bubble', resolveChatBubbleStyle(settings))
+    } else {
+      root.removeAttribute('data-hf-chat-bubble')
+    }
   }
   api.track(() => {
     root.removeAttribute('data-cx-ext-hdd-fairy-preset')
     root.removeAttribute('data-hf-juice')
+    root.removeAttribute('data-hf-chat-bubble')
     for (const panel of panelKeys) {
       root.removeAttribute(`data-hf-panel-${panel}`)
       root.removeAttribute(`data-hf-preset-${panel}`)

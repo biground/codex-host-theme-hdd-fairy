@@ -49,12 +49,17 @@ test('panel presets follow the global selection while preserving explicit legacy
     assert.equal(normalizeSettings({ webUsagePreset: preset }).webUsagePreset, preset)
   }
   const manifest = JSON.parse(readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'))
-  assert.equal(manifest.version, '2.2.0')
+  assert.equal(manifest.version, '2.2.1')
   assert.equal(JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version, manifest.version)
-  assert.equal(manifest.settingsSchema.length, 23)
+  assert.equal(manifest.settingsSchema.length, 24)
   assert.deepEqual(Object.fromEntries(manifest.settingsSchema.map(({ key, default: value }) => [key, value])), DEFAULT_SETTINGS)
   for (const field of manifest.settingsSchema.filter(({ type }) => type === 'select')) {
-    assert.deepEqual(field.options.map(({ value }) => value), field.key === 'globalPreset' ? core.VALID_PRESETS : core.VALID_PANEL_PRESETS)
+    const expected = field.key === 'globalPreset'
+      ? core.VALID_PRESETS
+      : field.key === 'chatBubbleStyle'
+        ? core.VALID_CHAT_BUBBLE_STYLES
+        : core.VALID_PANEL_PRESETS
+    assert.deepEqual(field.options.map(({ value }) => value), expected)
   }
 })
 
@@ -851,4 +856,98 @@ test('workorder 022 chat-avatar-fx keeps grouped state when tail is virtualized,
     globalThis.setTimeout = origSetTimeout
     globalThis.clearTimeout = origClearTimeout
   }
+})
+
+test('v0.28.0-v0.29.2 compatibility CSS covers sidebar toggle/activity view, redesigned plugin center & changelog, model count, and video preview while keeping v0.28.x selectors', async () => {
+  const { SHELL_PANEL_CSS } = await import('../web/panels/shell-css.mjs')
+  const { SETTINGS_PANEL_CSS } = await import('../web/panels/settings-css.mjs')
+  const { MODEL_SELECT_PANEL_CSS } = await import('../web/panels/model-select-css.mjs')
+  const { RIGHTBAR_PANEL_CSS } = await import('../web/panels/rightbar-css.mjs')
+
+  // Sidebar: both v0.28.x direct newSession and v0.29.x _newSessionRow + _panelToggleBtn + Activity View
+  assert.match(SHELL_PANEL_CSS, /button\[class\*="_newSession"\]/)
+  assert.match(SHELL_PANEL_CSS, /\[class\*="_newSessionRow"\]/)
+  assert.match(SHELL_PANEL_CSS, /button\[class\*="_panelToggleBtn"\]/)
+  assert.match(SHELL_PANEL_CSS, /\[class\*="_activitySlot"\] button\[class\*="_activityButton"\]/)
+  assert.match(SHELL_PANEL_CSS, /button\[class\*="_markAllReadButton"\]/)
+  assert.match(SHELL_PANEL_CSS, /\[data-row-key="empty:activity"\]/)
+  assert.match(SHELL_PANEL_CSS, /\[class\*="_deleteStatus"\]/)
+
+  // Plugin center & detail modal: both v0.28.x _grid/_cardDesc and v0.29.x _rowGrid/_featuredGrid/_featuredCard/_changelogItem + icon size guards
+  assert.match(SETTINGS_PANEL_CSS, /nav\[class\*="_nav"\]:not\(\[role="tablist"\]\):not\(\[class\*="_navTabs"\]\)/)
+  assert.match(SETTINGS_PANEL_CSS, /:is\(\[class\*="_grid"\], \[class\*="_rowGrid"\]\)/)
+  assert.match(SETTINGS_PANEL_CSS, /\[class\*="_featuredCard"\]/)
+  assert.match(SETTINGS_PANEL_CSS, /\[class\*="_rowCard"\]/)
+  assert.match(SETTINGS_PANEL_CSS, /\[data-icon-kind\]:not\(\[class\*="_iconDetail"\]\):not\(\[class\*="_iconSidebar"\]\)/)
+  assert.match(SETTINGS_PANEL_CSS, /\[class\*="_changelogItem"\]/)
+  assert.match(SETTINGS_PANEL_CSS, /\[class\*="_changelogBadge"\]\[data-tone="update"\]/)
+  assert.match(SETTINGS_PANEL_CSS, /\[class\*="_peerOsIcon"\]/)
+  assert.match(SETTINGS_PANEL_CSS, /\[class\*="_topologyOsIcon"\]/)
+
+  // ModelSelect: honors v0.29.x --ch-model-panel-max-width with v0.28.x fallback and styles _modelCount
+  assert.match(MODEL_SELECT_PANEL_CSS, /var\(--ch-model-panel-max-width, calc\(100vw - 308px\)\)/)
+  assert.match(MODEL_SELECT_PANEL_CSS, /\[class\*="_modelCount"\]/)
+
+  // Rightbar: v0.29.x video preview alongside v0.28.x pdf/image previews
+  assert.match(RIGHTBAR_PANEL_CSS, /:is\(\[data-pdf-preview\],\[data-image-preview\],\[data-video-preview\]\)/)
+  assert.match(RIGHTBAR_PANEL_CSS, /\[data-video-preview\] video/)
+})
+
+test('v0.30.0-v0.31.0 compatibility CSS covers Mermaid blocks, NativeGoalBar, custom sections, section DnD/modals, and 3-button sidebar header while keeping v0.30.x selectors', async () => {
+  const { SHELL_PANEL_CSS } = await import('../web/panels/shell-css.mjs')
+  const { CHAT_PANEL_CSS } = await import('../web/panels/chat-css.mjs')
+  const { COMPOSER_PANEL_CSS } = await import('../web/panels/composer-css.mjs')
+
+  // v0.31.0 sidebar: 3-button headerActions width, ::before reset, custom sections, DnD targets, and text input section modal
+  assert.match(SHELL_PANEL_CSS, /\[class\*="_headerActions"\]:not\(\[class\*="_headerActionsHidden"\]\) \{ max-width: 108px/)
+  assert.match(SHELL_PANEL_CSS, /\[data-phone-drawer\] \[class\*="_headerActions"\]:not\(\[class\*="_headerActionsHidden"\]\) \{ max-width: 128px/)
+  assert.match(SHELL_PANEL_CSS, /button\[class\*="_iconButton"\]\)::before \{ background: transparent; \}/)
+  assert.match(SHELL_PANEL_CSS, /:is\(\[data-sidebar-group\], \[data-sidebar-pinned\], \[data-sidebar-custom-section\]\)/)
+  assert.match(SHELL_PANEL_CSS, /:is\(\[data-section-drop-target\], \[class\*="_emptyDropTarget"\], \[class\*="_unsectionedDropTarget"\]\)/)
+  assert.match(SHELL_PANEL_CSS, /:is\(select\[class\*="_renameInput"\], input\[class\*="_renameInput"\]\)/)
+
+  // v0.30.0+ Markdown Mermaid diagram block across presets
+  assert.match(CHAT_PANEL_CSS, /\[data-chat-flow-kind\^="assistant"\] \[data-mermaid-block\]/)
+  assert.match(CHAT_PANEL_CSS, /\[data-hf-preset-chat="archive"\][\s\S]*\[data-mermaid-block\]/)
+
+  // v0.30.0+ NativeGoalBar dock & edit modal
+  assert.match(COMPOSER_PANEL_CSS, /section\[class\*="_bar"\]:has\(> \[class\*="_summary"\] > \[class\*="_heading"\]\)/)
+  assert.match(COMPOSER_PANEL_CSS, /label\[class\*="_editor"\] textarea/)
+})
+
+test('chatBubbleStyle presets resolve auto polarity and cover TG dark/tinted CSS and control page selector', async () => {
+  assert.deepEqual(core.VALID_CHAT_BUBBLE_STYLES, ['auto', 'tg-dark', 'tg-tinted', 'classic'])
+  assert.equal(DEFAULT_SETTINGS.chatBubbleStyle, 'auto')
+  assert.equal(normalizeSettings({ chatBubbleStyle: 'tg-tinted' }).chatBubbleStyle, 'tg-tinted')
+  assert.equal(normalizeSettings({ chatBubbleStyle: 'invalid' }).chatBubbleStyle, 'auto')
+
+  // Auto follows chat panel preset polarity
+  assert.equal(core.resolveChatBubbleStyle(normalizeSettings({ globalPreset: 'amber', chatBubbleStyle: 'auto' })), 'tg-dark')
+  assert.equal(core.resolveChatBubbleStyle(normalizeSettings({ globalPreset: 'street', chatBubbleStyle: 'auto' })), 'tg-dark')
+  assert.equal(core.resolveChatBubbleStyle(normalizeSettings({ globalPreset: 'archive', chatBubbleStyle: 'auto' })), 'classic')
+  assert.equal(core.resolveChatBubbleStyle(normalizeSettings({ globalPreset: 'amber', panelChatPreset: 'archive', chatBubbleStyle: 'auto' })), 'classic')
+  assert.equal(core.resolveChatBubbleStyle(normalizeSettings({ globalPreset: 'archive', panelChatPreset: 'amber', chatBubbleStyle: 'auto' })), 'tg-dark')
+
+  // Explicit overrides take precedence regardless of preset polarity
+  assert.equal(core.resolveChatBubbleStyle(normalizeSettings({ globalPreset: 'amber', chatBubbleStyle: 'classic' })), 'classic')
+  assert.equal(core.resolveChatBubbleStyle(normalizeSettings({ globalPreset: 'archive', chatBubbleStyle: 'tg-dark' })), 'tg-dark')
+  assert.equal(core.resolveChatBubbleStyle(normalizeSettings({ globalPreset: 'archive', chatBubbleStyle: 'tg-tinted' })), 'tg-tinted')
+
+  const { CHAT_PANEL_CSS } = await import('../web/panels/chat-css.mjs')
+  assert.match(CHAT_PANEL_CSS, /\[data-hf-chat-bubble="tg-dark"\]/)
+  assert.match(CHAT_PANEL_CSS, /\[data-hf-chat-bubble="tg-tinted"\]/)
+  assert.match(CHAT_PANEL_CSS, /background:\s*#1d2027;/)
+  assert.match(CHAT_PANEL_CSS, /background:\s*#182533;/)
+  assert.match(CHAT_PANEL_CSS, /linear-gradient\(135deg,\s*#2e5984,\s*#25486c\)/)
+  assert.match(CHAT_PANEL_CSS, /linear-gradient\(135deg,\s*#2f5c87,\s*#264c72\)/)
+
+  const webSrc = readFileSync(path.join(ROOT, 'web/index.mjs'), 'utf8')
+  assert.match(webSrc, /root\.setAttribute\('data-hf-chat-bubble',\s*resolveChatBubbleStyle\(settings\)\)/)
+  assert.match(webSrc, /root\.removeAttribute\('data-hf-chat-bubble'\)/)
+
+  const pageSrc = readFileSync(path.join(ROOT, 'page/index.mjs'), 'utf8')
+  assert.match(pageSrc, /chatBubbleStyle/)
+  assert.match(pageSrc, /聊天气泡样式/)
+  assert.match(pageSrc, /TG 暗夜深灰/)
+  assert.match(pageSrc, /TG 蓝灰夜色/)
 })
