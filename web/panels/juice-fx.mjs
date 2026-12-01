@@ -9,8 +9,8 @@ const PRESET_COLORS = Object.freeze({
 
 const PANEL_REGION_TESTS = [
   ['shell', '[data-cx-region="sidebar"], [data-cx-region="header"], [data-phone-drawer], [data-hf-token-scope="shell"]'],
-  ['composer', '[data-composer-card], [data-queue-dock], [data-composer-dock], [data-question-key], [data-approval-key], [data-plan-review-key], [data-trigger-menu], [data-hf-token-scope="composer"]'],
-  ['rightbar', '[data-sidebar-right-panel], [data-hf-token-scope="rightbar"]'],
+  ['composer', '[data-composer-card], [data-queue-dock], [data-composer-dock], [data-question-key], [data-approval-key], [data-plan-review-key], [data-trigger-menu], .cxgg-dock-panel, .cxgg-context-menu, [data-hf-token-scope="composer"]'],
+  ['rightbar', '[data-sidebar-right-panel], .cxgg-web-overlay, [data-hf-token-scope="rightbar"]'],
   ['settings', '[data-shortcut-modal], [data-plugin-panel], [data-web-extensions], [data-connect-devices], [data-remote-peers-panel], [data-hf-token-scope="settings"]'],
   ['chat', '[data-conversation-content], [data-hf-token-scope="chat"]'],
 ]
@@ -39,6 +39,15 @@ const BURST_TARGET_SELECTOR = [
   '[data-cx-region="sidebar"] [class*="_collapsed"] button',
   '[data-conversation-tabs] [role="tab"]',
   '[data-dockkit-tab]',
+  '.cxgg-dock-pill',
+  '.cxgg-dock-open-graph',
+  '[data-cx-git-graph-tab-btn]',
+  '.cxgg-guide-entry',
+  '.cxgg-nav-row',
+  '.cxgg-sidebar-views .cxgg-tab',
+  '.cxgg-detail-tab',
+  '.cxgg-branch-action',
+  '.cxgg-btn',
 ].join(', ')
 
 const CODE_CONTAINER_SELECTOR = '.md-code-block, [data-code-block-banner], [data-diff], [data-terminal], [data-code-preview]'

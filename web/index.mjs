@@ -17,7 +17,9 @@ import { MODEL_SELECT_PANEL_CSS } from './panels/model-select-css.mjs'
 import { RIGHTBAR_PANEL_CSS } from './panels/rightbar-css.mjs'
 import { SETTINGS_PANEL_CSS } from './panels/settings-css.mjs'
 import { JUICE_PANEL_CSS } from './panels/juice-css.mjs'
+import { GIT_CHOPSTICKS_PANEL_CSS } from './panels/git-chopsticks-css.mjs'
 import { mountJuiceFx } from './panels/juice-fx.mjs'
+import { mountGitChopsticksFx } from './panels/git-chopsticks-fx.mjs'
 import { mountChatAvatarFx } from './panels/chat-avatar-fx.mjs'
 import { mountModelSelectEnhancer } from './panels/model-select-fx.mjs'
 import { mountRightbarFilesEnhance } from './panels/rightbar-files.mjs'
@@ -46,15 +48,17 @@ export async function activate(api) {
   const rightbarFiles = mountRightbarFilesEnhance(api, () => settings)
   const settingsShadow = mountSettingsShadowBridge(api, () => settings)
   const juiceFx = mountJuiceFx(api, () => settings)
+  const gitChopsticksFx = mountGitChopsticksFx(api, () => settings)
   const chatAvatarFx = mountChatAvatarFx(api, () => settings)
   const modelSelectFx = mountModelSelectEnhancer(api, () => settings)
   api.track(() => rightbarFiles.dispose())
   api.track(() => settingsShadow.dispose())
   api.track(() => juiceFx.dispose())
+  api.track(() => gitChopsticksFx.dispose())
   api.track(() => chatAvatarFx.dispose())
   api.track(() => modelSelectFx.dispose())
 
-  for (const [panel, css] of Object.entries({ tokens: TOKENS_CSS, shell: SHELL_PANEL_CSS, chat: CHAT_PANEL_CSS, composer: COMPOSER_PANEL_CSS, 'model-select': MODEL_SELECT_PANEL_CSS, rightbar: RIGHTBAR_PANEL_CSS, settings: SETTINGS_PANEL_CSS, juice: JUICE_PANEL_CSS })) {
+  for (const [panel, css] of Object.entries({ tokens: TOKENS_CSS, shell: SHELL_PANEL_CSS, chat: CHAT_PANEL_CSS, composer: COMPOSER_PANEL_CSS, 'model-select': MODEL_SELECT_PANEL_CSS, rightbar: RIGHTBAR_PANEL_CSS, settings: SETTINGS_PANEL_CSS, juice: JUICE_PANEL_CSS, 'git-chopsticks': GIT_CHOPSTICKS_PANEL_CSS })) {
     const style = doc.createElement('style')
     style.dataset.cxWebExtPanel = panel
     style.textContent = css
@@ -460,6 +464,7 @@ export async function activate(api) {
     rightbarFiles.reconcile()
     settingsShadow.reconcile()
     juiceFx.reconcile()
+    gitChopsticksFx.reconcile()
     chatAvatarFx.reconcile()
     modelSelectFx.reconcile()
     if (!settings.enableWebTheme) {

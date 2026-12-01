@@ -413,7 +413,7 @@ test('Web preset bus updates independent panels, supports DOM reconciliation, an
       },
     })
     const panels = ['shell', 'chat', 'composer', 'rightbar', 'settings']
-    assert.deepEqual(doc.head.children.filter((node) => node.dataset.cxWebExtPanel).map((node) => node.dataset.cxWebExtPanel), ['tokens', 'shell', 'chat', 'composer', 'model-select', 'rightbar', 'settings', 'juice'])
+    assert.deepEqual(doc.head.children.filter((node) => node.dataset.cxWebExtPanel).map((node) => node.dataset.cxWebExtPanel), ['tokens', 'shell', 'chat', 'composer', 'model-select', 'rightbar', 'settings', 'juice', 'git-chopsticks'])
     assert.equal(root.getAttribute('data-cx-ext-hdd-fairy-preset'), 'amber')
     assert.equal(root.getAttribute('data-hf-juice'), '1')
     assert.equal(root.getAttribute('data-cx-ext-hdd-fairy-theme-dark'), '')

@@ -232,6 +232,19 @@ html[data-cx-ext-hdd-fairy-theme-light] body[data-ds-dark-theme] {
   color-scheme: light !important;
 }
 
+/* Override ui-input-trigger MenuView's local --dsw-menu-surface-fill (hardcoded light fallback when host lacks body[data-ds-dark-theme]) */
+html[data-cx-ext-hdd-fairy-theme-dark] body [data-trigger-menu] {
+  --dsw-menu-surface-fill: #15161b;
+  --dsw-specific-menu: #15161b;
+  --dsw-alias-menu-group-header-fill: #15161b;
+}
+
+html[data-cx-ext-hdd-fairy-theme-light] body [data-trigger-menu] {
+  --dsw-menu-surface-fill: #ffffff;
+  --dsw-specific-menu: #ffffff;
+  --dsw-alias-menu-group-header-fill: #eceff5;
+}
+
 /* Override sidebar & workspace plugins' local --ch-sidebar-text-* tokens regardless of body[data-ds-dark-theme] */
 html[data-cx-ext-hdd-fairy-theme-dark] body :is([data-cx-region="sidebar"], [data-cx-region="sidebar"] [class*="_root"], [data-phone-drawer] [class*="_root"], [data-row-key], [class*="_sessionRow"], [class*="_searchResultRow"]),
 html[data-cx-ext-hdd-fairy-theme-dark] body[data-ds-dark-theme] :is([data-cx-region="sidebar"], [data-cx-region="sidebar"] [class*="_root"], [data-phone-drawer] [class*="_root"], [data-row-key], [class*="_sessionRow"], [class*="_searchResultRow"]) {

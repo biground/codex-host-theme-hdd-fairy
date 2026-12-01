@@ -1,4 +1,4 @@
-# CodexHost · H.D.D + Fairy（`manifestVersion: 2` · v2.2.1）
+# CodexHost · H.D.D + Fairy（`manifestVersion: 2` · v2.2.2）
 
 为 **CodexHost（Codex Desktop & CH Web）** 打造的《绝区零》风格统一 Host 扩展（`manifestVersion: 2`），全面适配 **CodexHost v0.28.1**：
 
@@ -62,7 +62,7 @@
 
 ### 方式二：导入 `.zip` 安装包
 
-从 [Releases](https://github.com/biground/codex-host-theme-hdd-fairy/releases) 下载（或在本地运行 `npm run pack` 生成）`hdd-fairy-2.2.1.zip`（`manifest.json` 位于包根）：
+从 [Releases](https://github.com/biground/codex-host-theme-hdd-fairy/releases) 下载（或在本地运行 `npm run pack` 生成）`hdd-fairy-2.2.2.zip`（`manifest.json` 位于包根）：
 
 - **Codex Desktop**：打开 **设置 → 插件 → 导入插件**，选择 `.zip` 文件导入后打开启用开关。
   - 启用后主窗口自动出现 Fairy 悬浮眼徽；
@@ -137,7 +137,7 @@ npm run check
 # 运行全部自动化测试（清单、白名单、ZIP 与功能回归）
 npm test
 
-# 生成 manifest.json 位于包根的 .zip（默认输出到 ../output/fairy/hdd-fairy-2.2.1.zip）
+# 生成 manifest.json 位于包根的 .zip（默认输出到 ../output/fairy/hdd-fairy-2.2.2.zip）
 npm run pack
 ```
 

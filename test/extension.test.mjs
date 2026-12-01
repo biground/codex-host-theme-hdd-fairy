@@ -49,7 +49,7 @@ test('panel presets follow the global selection while preserving explicit legacy
     assert.equal(normalizeSettings({ webUsagePreset: preset }).webUsagePreset, preset)
   }
   const manifest = JSON.parse(readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'))
-  assert.equal(manifest.version, '2.2.1')
+  assert.equal(manifest.version, '2.2.2')
   assert.equal(JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version, manifest.version)
   assert.equal(manifest.settingsSchema.length, 24)
   assert.deepEqual(Object.fromEntries(manifest.settingsSchema.map(({ key, default: value }) => [key, value])), DEFAULT_SETTINGS)
@@ -950,4 +950,421 @@ test('chatBubbleStyle presets resolve auto polarity and cover TG dark/tinted CSS
   assert.match(pageSrc, /聊天气泡样式/)
   assert.match(pageSrc, /TG 暗夜深灰/)
   assert.match(pageSrc, /TG 蓝灰夜色/)
+})
+
+test('v0.31.0-v0.32.0 compatibility CSS covers ProjectDefaultHarnessDialog, DiagramViewer, plugin disabled states, settings hover guard, and ImportPage drag header while keeping v0.31.0 selectors', async () => {
+  const { SHELL_PANEL_CSS } = await import('../web/panels/shell-css.mjs')
+  const { CHAT_PANEL_CSS } = await import('../web/panels/chat-css.mjs')
+  const { SETTINGS_PANEL_CSS } = await import('../web/panels/settings-css.mjs')
+  const shadowSrc = readFileSync(path.join(ROOT, 'web/panels/settings-shadow.mjs'), 'utf8')
+
+  // v0.32.0 ProjectDefaultHarnessDialog & disabled menuitem hover guard (retaining v0.31.0 _renameInput selectors)
+  assert.match(SHELL_PANEL_CSS, /\[class\*="_defaultHarnessOptions"\]/)
+  assert.match(SHELL_PANEL_CSS, /button\[class\*="_defaultHarnessTrigger"\]/)
+  assert.match(SHELL_PANEL_CSS, /\[role="menuitem"\]:not\(:disabled\):not\(\[aria-disabled="true"\]\)/)
+  assert.match(SHELL_PANEL_CSS, /:is\(select\[class\*="_renameInput"\], input\[class\*="_renameInput"\], \[class\*="_defaultHarnessOptions"\]\)/)
+
+  // v0.32.0 Mermaid expand button, fullscreen DiagramViewer modal, and ThreadWatchNotice titleLink
+  assert.match(CHAT_PANEL_CSS, /\[data-mermaid-block\] button\[class\*="_expand"\]/)
+  assert.match(CHAT_PANEL_CSS, /output\[class\*="_scale"\]/)
+  assert.match(CHAT_PANEL_CSS, /\[data-thread-watch-notice\] a\[class\*="_titleLink"\]:hover/)
+
+  // v0.32.0 Plugin center disabled state badges/buttons, settings nav hover guard, and ImportPage data-window-drag compat
+  assert.match(SETTINGS_PANEL_CSS, /button\[class\*="_navCell"\]:hover:not\(\[aria-current="true"\]\):not\(\[class\*="_active"\]\)/)
+  assert.match(SETTINGS_PANEL_CSS, /span\[class\*="_stateBadge"\]/)
+  assert.match(SETTINGS_PANEL_CSS, /button\[class\*="_installedDisabledButton"\]/)
+  assert.match(SETTINGS_PANEL_CSS, /\[class\*="_statusDot"\]\[data-tone="neutral"\]/)
+  assert.match(SETTINGS_PANEL_CSS, /header\[class\*="_header"\]\[data-window-drag\]/)
+  assert.match(shadowSrc, /\.settings-extensions-state-badge/)
+  assert.match(shadowSrc, /\.settings-extensions-btn-installed-disabled/)
+})
+
+test('git-chopsticks ZZZ adaptation covers all 3 presets, Composer/rightbar/page surfaces, and branch-lane flowing-light FX', async () => {
+  const { GIT_CHOPSTICKS_PANEL_CSS } = await import('../web/panels/git-chopsticks-css.mjs')
+  const { highlightGitChopsticksGraph } = await import('../web/panels/git-chopsticks-fx.mjs')
+  const juiceFxSrc = readFileSync(path.join(ROOT, 'web/panels/juice-fx.mjs'), 'utf8')
+
+  // Surfaces & all 3 ZZZ presets
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\[data-host-extension-page="git-chopsticks"\]/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\[data-hf-preset-rightbar="street"\] \.cxgg-web-overlay/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\[data-hf-preset-rightbar="archive"\] \.cxgg-web-overlay/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\.cxgg-dock-pill/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\.cxgg-dock-panel/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\.cxgg-context-menu/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\[data-cx-git-graph-tab-btn\]/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\.cxgg-guide-entry/)
+
+  // Commit-graph orbital flowing-light layers, zero SVG filter on lines, node surge, apex convergence & reduced-motion guard
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\.hf-gg-lane-lit/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\.hf-gg-lane-dim/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\.hf-gg-flow-halo/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\.hf-gg-flow-glow/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\.hf-gg-flow-tail/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\.hf-gg-flow-head/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\.hf-gg-node-surge/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\.hf-gg-tip-converge/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\.hf-gg-tip-flash/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /@keyframes hf-gg-beam-flow/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /@keyframes hf-gg-tip-converge/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /\[data-hf-panel-rightbar="1"\]\[data-hf-juice="1"\] \.cxgg-web-overlay[^\n]*\.hf-gg-flow-head/)
+  assert.match(GIT_CHOPSTICKS_PANEL_CSS, /@media \(prefers-reduced-motion: reduce\)/)
+
+  // Juice pointerdown burst covers git-chopsticks interactive triggers
+  assert.match(juiceFxSrc, /\.cxgg-dock-pill/)
+  assert.match(juiceFxSrc, /\.cxgg-nav-row/)
+
+  // Minimal DOM mock to verify multi-row branch topology tracking & seamless phase-locked beams
+  const makeEl = (tag, initAttrs = {}) => {
+    const attrs = new Map(Object.entries(initAttrs).map(([k, v]) => [k, String(v)]))
+    const classes = new Set((attrs.get('class') || '').split(/\s+/).filter(Boolean))
+    const styleMap = new Map()
+    const node = {
+      tagName: tag.toUpperCase(),
+      children: [],
+      parentNode: null,
+      textContent: '',
+      classList: {
+        add: (...names) => names.forEach((n) => classes.add(n)),
+        remove: (...names) => names.forEach((n) => classes.delete(n)),
+        contains: (n) => classes.has(n),
+      },
+      style: {
+        setProperty: (k, v) => styleMap.set(k, String(v)),
+        getPropertyValue: (k) => styleMap.get(k) || '',
+        removeProperty: (k) => styleMap.delete(k),
+      },
+      getAttribute: (k) => (attrs.has(k) ? attrs.get(k) : null),
+      setAttribute: (k, v) => {
+        attrs.set(k, String(v))
+        if (k === 'class') {
+          classes.clear()
+          String(v).split(/\s+/).filter(Boolean).forEach((n) => classes.add(n))
+        }
+      },
+      hasAttribute: (k) => attrs.has(k),
+      removeAttribute: (k) => attrs.delete(k),
+      appendChild(child) {
+        child.parentNode = node
+        node.children.push(child)
+        return child
+      },
+      insertBefore(child, ref) {
+        child.parentNode = node
+        const idx = node.children.indexOf(ref)
+        if (idx >= 0) node.children.splice(idx, 0, child)
+        else node.children.push(child)
+        return child
+      },
+      remove() {
+        if (!node.parentNode) return
+        const idx = node.parentNode.children.indexOf(node)
+        if (idx >= 0) node.parentNode.children.splice(idx, 1)
+        node.parentNode = null
+      },
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    }
+    return node
+  }
+  const fakeDoc = { createElementNS: (_ns, tag) => makeEl(tag), createElement: (tag) => makeEl(tag) }
+
+  // Row 0: HEAD on lane x=9 with outgoing straight down to x=9
+  const svg0 = makeEl('svg')
+  const r0Out = svg0.appendChild(makeEl('path', { d: 'M 9 13 L 9 26', stroke: 'var(--cxgg-lane-amber)' }))
+  const r0HeadRing = svg0.appendChild(makeEl('circle', { cx: 9, cy: 13, r: 6.2, stroke: 'var(--cxgg-lane-amber)' }))
+  const r0Node = svg0.appendChild(makeEl('circle', { cx: 9, cy: 13, r: 3.6, stroke: 'var(--cxgg-lane-amber)' }))
+  const row0 = makeEl('div', { class: 'cxgg-commit-row', 'data-hash': 'aaa111' })
+  row0.querySelector = (sel) => (sel.includes('svg') ? svg0 : sel === '.cxgg-ref-head' ? makeEl('span') : null)
+
+  // Row 1: side branch commit on lane x=23, while HEAD lane x=9 passes straight through
+  const svg1 = makeEl('svg')
+  const r1Pass = svg1.appendChild(makeEl('line', { x1: 9, y1: 0, x2: 9, y2: 26, stroke: 'var(--cxgg-lane-amber)' }))
+  const r1SideOut = svg1.appendChild(makeEl('path', { d: 'M 23 13 L 23 26', stroke: 'var(--cxgg-lane-blue)' }))
+  const r1SideNode = svg1.appendChild(makeEl('circle', { cx: 23, cy: 13, r: 3.6, stroke: 'var(--cxgg-lane-blue)' }))
+  const row1 = makeEl('div', { class: 'cxgg-commit-row', 'data-hash': 'bbb222' })
+  row1.querySelector = (sel) => (sel.includes('svg') ? svg1 : null)
+
+  // Row 2: HEAD lane curves from x=9 into parent node at x=23 and continues down x=23
+  const svg2 = makeEl('svg')
+  const r2In = svg2.appendChild(makeEl('path', { d: 'M 9 0 C 9 8.45, 23 4.55, 23 13', stroke: 'var(--cxgg-lane-amber)' }))
+  const r2Out = svg2.appendChild(makeEl('path', { d: 'M 23 13 L 23 26', stroke: 'var(--cxgg-lane-orange)' }))
+  const r2Node = svg2.appendChild(makeEl('circle', { cx: 23, cy: 13, r: 3.6, stroke: 'var(--cxgg-lane-orange)' }))
+  const row2 = makeEl('div', { class: 'cxgg-commit-row', 'data-hash': 'ccc333' })
+  row2.querySelector = (sel) => (sel.includes('svg') ? svg2 : null)
+
+  const listPane = makeEl('div', { class: 'cxgg-list-pane' })
+  listPane.querySelectorAll = (sel) => (sel.includes('.cxgg-commit-row[data-hash]') ? [row0, row1, row2] : [])
+  const rootEl = makeEl('div', { class: 'cxgg-root' })
+  rootEl.querySelector = (sel) => (sel === '.cxgg-list-pane' ? listPane : null)
+
+  const res = highlightGitChopsticksGraph(rootEl, { animate: true, doc: fakeDoc })
+  assert.equal(res.skipped, false)
+  assert.equal(res.litRows, 2) // row0 + row2 (row1 is side branch)
+  assert.equal(res.litEdges, 4) // r0Out, r1Pass, r2In, r2Out
+  assert.equal(listPane.getAttribute('data-hf-graph-active'), '1')
+  assert.equal(row0.getAttribute('data-hf-branch-lit'), '1')
+  assert.equal(row1.getAttribute('data-hf-branch-lit'), null)
+  assert.equal(row2.getAttribute('data-hf-branch-lit'), '1')
+  assert.equal(r0Out.classList.contains('hf-gg-lane-lit'), true)
+  assert.equal(r0HeadRing.classList.contains('hf-gg-node-ring-lit'), true)
+  assert.equal(r0Node.classList.contains('hf-gg-node-lit'), true)
+  assert.equal(r1Pass.classList.contains('hf-gg-lane-lit'), true)
+  assert.equal(r1SideOut.classList.contains('hf-gg-lane-dim'), true)
+  assert.equal(r1SideNode.classList.contains('hf-gg-lane-dim'), true)
+  assert.equal(r2In.classList.contains('hf-gg-lane-lit'), true)
+  assert.equal(r2Out.classList.contains('hf-gg-lane-lit'), true)
+  assert.equal(r2Node.classList.contains('hf-gg-node-lit'), true)
+
+  // Verify seamless phase lock via shared animation-delay across row boundaries & synced node/tip delays
+  // BEAM_PERIOD = 416, BEAM_DURATION_S = 2.2 => 13px = -0.0688s, 26px = -0.1375s, 52px = -0.275s, 65px = -0.3438s
+  const head0 = svg0.children.find((n) => n.classList.contains('hf-gg-flow-head'))
+  const head1 = svg1.children.find((n) => n.classList.contains('hf-gg-flow-head'))
+  const heads2 = svg2.children.filter((n) => n.classList.contains('hf-gg-flow-head'))
+  assert.equal(head0?.style.getPropertyValue('--hf-beam-delay'), '-0.0688s')
+  assert.equal(head1?.style.getPropertyValue('--hf-beam-delay'), '-0.1375s')
+  assert.deepEqual(heads2.map((b) => b.style.getPropertyValue('--hf-beam-delay')), ['-0.275s', '-0.3438s'])
+  const tipConverge = svg0.children.find((n) => n.classList.contains('hf-gg-tip-converge'))
+  const tipFlash = svg0.children.find((n) => n.classList.contains('hf-gg-tip-flash'))
+  const node2Surge = svg2.children.find((n) => n.classList.contains('hf-gg-node-surge'))
+  assert.equal(tipConverge?.style.getPropertyValue('--hf-hit-delay'), '-0.0688s')
+  assert.equal(tipFlash?.style.getPropertyValue('--hf-hit-delay'), '-0.0688s')
+  assert.equal(node2Surge?.style.getPropertyValue('--hf-hit-delay'), '-0.3438s')
+})
+
+test('workorder 023 section/rename/default-harness modal renders opaque surface across all 3 presets without nested-gradient IACVT', async () => {
+  const { SHELL_PANEL_CSS } = await import('../web/panels/shell-css.mjs')
+  const { TOKENS_CSS } = await import('../web/panels/tokens.mjs')
+
+  const dialogRuleMatch = SHELL_PANEL_CSS.match(
+    /& \[role="dialog"\]:has\(:is\(select\[class\*="_renameInput"\], input\[class\*="_renameInput"\], \[class\*="_defaultHarnessOptions"\]\)\)\s*\{([^}]+)\}/,
+  )
+  assert.ok(dialogRuleMatch, 'Expected modal dialog surface rule in SHELL_PANEL_CSS')
+  const dialogDecls = dialogRuleMatch[1]
+
+  // Must not nest --hf-shell-bg-surface inside linear-gradient(...) (amber token is itself a gradient -> IACVT transparent)
+  assert.doesNotMatch(dialogDecls, /linear-gradient\([^)]*--hf-shell-bg-surface/)
+  const bgMatch = dialogDecls.match(/background:\s*([^;]+);/)
+  assert.ok(bgMatch, 'Expected background declaration on modal dialog rule')
+  assert.equal(
+    bgMatch[1].trim(),
+    'var(--hf-shell-hazard-stripe) top / 100% 4px no-repeat, var(--hf-shell-bg-surface)',
+  )
+  assert.match(dialogDecls, /color:\s*var\(--hf-shell-text-primary\)/)
+  assert.match(dialogDecls, /box-shadow:\s*var\(--hf-shell-shadow-card\)/)
+
+  // Substitute tokens for amber (dark), street (dark), and archive (light) and verify valid opaque layers
+  for (const preset of ['amber', 'street', 'archive']) {
+    const blockMatch = TOKENS_CSS.match(
+      new RegExp(`\\[data-hf-panel-shell="1"\\]\\[data-hf-preset-shell="${preset}"\\]\\s*\\{([^}]+)\\}`),
+    )
+    assert.ok(blockMatch, `Expected shell token block for preset ${preset}`)
+    const readVar = (name) => {
+      const m = blockMatch[1].match(new RegExp(`${name}:([^;]+);`))
+      assert.ok(m, `Expected ${name} in shell preset ${preset}`)
+      return m[1].trim()
+    }
+    const hazardStripe = readVar('--hf-shell-hazard-stripe')
+    const surface = readVar('--hf-shell-bg-surface')
+    assert.match(
+      hazardStripe,
+      /^(?:repeating-)?(?:linear|radial|conic)-gradient\(/i,
+      `Preset ${preset} --hf-shell-hazard-stripe must be a valid CSS gradient image for non-final background layer`,
+    )
+    const resolvedBg = bgMatch[1]
+      .replace(/var\(--hf-shell-hazard-stripe\)/g, hazardStripe)
+      .replace(/var\(--hf-shell-bg-surface\)/g, surface)
+    assert.doesNotMatch(
+      resolvedBg,
+      /linear-gradient\([^)]*gradient\(/,
+      `Preset ${preset} must not produce nested gradient() inside linear-gradient()`,
+    )
+    assert.doesNotMatch(
+      surface,
+      /\btransparent\b|rgba\(|hsla\(|#[0-9a-f]{4}\b|#[0-9a-f]{8}\b/i,
+      `Preset ${preset} --hf-shell-bg-surface must not contain transparent or translucent colors`,
+    )
+    assert.match(
+      surface,
+      /^(?:#(?:[0-9a-f]{3}|[0-9a-f]{6})|linear-gradient\(\s*(?:(?:-?\d+(?:\.\d+)?(?:deg|rad|grad|turn)|to\s+[a-z\s]+)\s*,\s*)?#(?:[0-9a-f]{3}|[0-9a-f]{6})(?:\s+\d+(?:\.\d+)?%)?(?:\s*,\s*#(?:[0-9a-f]{3}|[0-9a-f]{6})(?:\s+\d+(?:\.\d+)?%)?)+\s*\))$/i,
+      `Preset ${preset} --hf-shell-bg-surface must be an opaque hex color or opaque hex-stop linear-gradient`,
+    )
+  }
+
+  // Street & archive preset overrides preserve the same v0.28-v0.32 dialog selector
+  assert.match(
+    SHELL_PANEL_CSS,
+    /\[data-hf-preset-shell="street"\][\s\S]*?\[role="dialog"\]:has\(:is\(select\[class\*="_renameInput"\], input\[class\*="_renameInput"\], \[class\*="_defaultHarnessOptions"\]\)\)/,
+  )
+  assert.match(
+    SHELL_PANEL_CSS,
+    /\[data-hf-preset-shell="archive"\][\s\S]*?\[role="dialog"\]:has\(:is\(select\[class\*="_renameInput"\], input\[class\*="_renameInput"\], \[class\*="_defaultHarnessOptions"\]\)\)/,
+  )
+})
+
+test('workorder 024 slash/skills trigger menu and sibling input overlays neutralize MenuSurface _material white-on-white regression across all 3 presets', async () => {
+  const { COMPOSER_PANEL_CSS } = await import('../web/panels/composer-css.mjs')
+  const webCss = readFileSync(path.join(ROOT, 'web/style.css'), 'utf8')
+
+  // 1. Trigger menu, sibling PopupSelectView (v0.28-v0.32 dual selector), and PermissionSelect hide _material and rebind MenuView local vars
+  const overlayRuleMatch = COMPOSER_PANEL_CSS.match(
+    /\[data-trigger-menu\],\s*\n[^\n]*\[data-composer-card\] :is\(\[class\*="_card"\]\[data-menu-material\]:not\(\[data-trigger-menu\]\), \[class\*="_card"\]:has\(\[role="listbox"\]\)\)\s*\{([^}]+)\}/,
+  )
+  assert.ok(overlayRuleMatch, 'Expected combined [data-trigger-menu] & input popup surface rule in COMPOSER_PANEL_CSS')
+  const overlayDecls = overlayRuleMatch[1]
+  assert.match(overlayDecls, /--dsw-menu-surface-fill:\s*var\(--hc-menu\);/)
+  assert.match(overlayDecls, /--dsw-specific-menu:\s*var\(--hc-menu\);/)
+  assert.match(overlayDecls, /--dsw-alias-menu-group-header-fill:\s*var\(--hc-menu\);/)
+  assert.match(overlayDecls, /background:\s*var\(--hc-menu\);/)
+  assert.match(overlayDecls, /color:\s*var\(--hc-pop-ink\);/)
+  assert.doesNotMatch(overlayDecls, /linear-gradient\([^)]*--hc-menu/)
+
+  assert.match(
+    COMPOSER_PANEL_CSS,
+    /\[data-trigger-menu\] > \[class\*="_material"\],\s*\n[^\n]*\[data-composer-card\] :is\(\[class\*="_card"\]\[data-menu-material\]:not\(\[data-trigger-menu\]\), \[class\*="_card"\]:has\(\[role="listbox"\]\)\) > \[class\*="_material"\]\s*\{\s*display:none !important;\s*\}/,
+  )
+  assert.match(
+    COMPOSER_PANEL_CSS,
+    /body > \[role="menu"\]:has\(\[class\*="_optionCopy"\]\)\s*\{[^}]*--dsw-menu-surface-fill:\s*var\(--hc-menu\);[^}]*background:\s*var\(--hc-menu\);/s,
+  )
+  assert.match(
+    COMPOSER_PANEL_CSS,
+    /body > \[role="menu"\]:has\(\[class\*="_optionCopy"\]\) > \[class\*="_material"\]\s*\{\s*display:none !important;\s*\}/,
+  )
+
+  // 2. Dual compatibility for legacy _groupLabel and v0.30+ MenuGroup [data-menu-group-heading] + sticky [data-stuck]
+  assert.match(
+    COMPOSER_PANEL_CSS,
+    /\[data-trigger-menu\] :is\(\[class\*="_crumbs"\],\[class\*="_groupLabel"\],\[data-menu-group-heading\],\[class\*="_heading"\]\)/,
+  )
+  assert.match(
+    COMPOSER_PANEL_CSS,
+    /\[data-trigger-menu\] :is\(\[data-menu-group-heading\]\[data-stuck\],\[class\*="_heading"\]\[data-stuck\]\)[\s\S]*?background:\s*var\(--hc-menu\);/,
+  )
+  assert.match(
+    COMPOSER_PANEL_CSS,
+    /\[data-trigger-menu\] :is\(\[class\*="_itemIcon"\],\[class\*="_itemAlias"\],\[class\*="_itemDescription"/,
+  )
+  assert.match(
+    COMPOSER_PANEL_CSS,
+    /\[data-hf-preset-composer="archive"\] \[data-trigger-menu\] \[role="option"\]:is\(:hover,\[aria-selected="true"\],\[class\*="_active"\]\)[\s\S]*?color:\s*#1b44c8;/,
+  )
+
+  // 3. Base web/style.css polarity fallback beats upstream :global(body[data-ds-dark-theme]) .menu (0,2,1) even when panelComposerEnabled is off
+  assert.match(
+    webCss,
+    /html\[data-cx-ext-hdd-fairy-theme-dark\]\s+body\s+\[data-trigger-menu\]\s*\{[^}]*--dsw-menu-surface-fill:\s*#15161b;[^}]*--dsw-specific-menu:\s*#15161b;[^}]*--dsw-alias-menu-group-header-fill:\s*#15161b;/s,
+  )
+  assert.match(
+    webCss,
+    /html\[data-cx-ext-hdd-fairy-theme-light\]\s+body\s+\[data-trigger-menu\]\s*\{[^}]*--dsw-menu-surface-fill:\s*#ffffff;[^}]*--dsw-specific-menu:\s*#ffffff;[^}]*--dsw-alias-menu-group-header-fill:\s*#eceff5;/s,
+  )
+
+  // 4. Substitute real composer preset tokens (amber, street, archive) and verify opacity, non-IACVT, active highlight distinction, and WCAG contrast
+  const parseColor = (token) => {
+    const s = token.trim()
+    const hex = s.match(/^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i)?.[1]
+    if (hex) {
+      const h = hex.length <= 4 ? [...hex].map((c) => c + c).join('') : hex
+      return {
+        r: parseInt(h.slice(0, 2), 16),
+        g: parseInt(h.slice(2, 4), 16),
+        b: parseInt(h.slice(4, 6), 16),
+        a: h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1,
+      }
+    }
+    const rgba = s.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*(0|1|0?\.\d+))?\s*\)$/i)
+    if (rgba) {
+      const [r, g, b] = [Number(rgba[1]), Number(rgba[2]), Number(rgba[3])]
+      const a = rgba[4] === undefined ? 1 : Number(rgba[4])
+      if (r <= 255 && g <= 255 && b <= 255 && a >= 0 && a <= 1) return { r, g, b, a }
+    }
+    return null
+  }
+  const parseActiveStops = (value) => {
+    const solid = parseColor(value)
+    if (solid) return [solid]
+    const grad = value.trim().match(/^linear-gradient\(\s*([\s\S]+)\s*\)$/i)?.[1]
+    if (!grad || /(?:linear|radial|conic)-gradient\(/i.test(grad)) return null
+    const parts = grad.split(/,(?![^(]*\))/).map((p) => p.trim()).filter(Boolean)
+    const rawStops = /^(?:-?\d+(?:\.\d+)?(?:deg|rad|grad|turn)|to\s+[a-z\s]+)$/i.test(parts[0]) ? parts.slice(1) : parts
+    if (rawStops.length < 2) return null
+    const stops = rawStops.map((stop) => parseColor(stop.replace(/\s+\d+(?:\.\d+)?(?:%|px)\s*$/i, '')))
+    return stops.every(Boolean) ? stops : null
+  }
+  const blendOver = (fg, bgRgb) => ({
+    r: fg.r * fg.a + bgRgb.r * (1 - fg.a),
+    g: fg.g * fg.a + bgRgb.g * (1 - fg.a),
+    b: fg.b * fg.a + bgRgb.b * (1 - fg.a),
+  })
+  const rgbLuminance = ({ r, g, b }) => {
+    const [R, G, B] = [r, g, b].map((v) => {
+      const s = v / 255
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * R + 0.7152 * G + 0.0722 * B
+  }
+  const contrastRgb = (a, b) => {
+    const la = rgbLuminance(a)
+    const lb = rgbLuminance(b)
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
+  }
+
+  const baseBlock = COMPOSER_PANEL_CSS.match(/\[data-hf-panel-composer="1"\]\s*\{([^}]+)\}/)?.[1]
+  assert.ok(baseBlock, 'Expected default amber composer token block')
+  const readTokens = (block) => Object.fromEntries([...block.matchAll(/(--hc-[a-z-]+):\s*([^;]+);/g)].map(([, k, v]) => [k, v.trim()]))
+  const amberTokens = readTokens(baseBlock)
+  const streetBlock = COMPOSER_PANEL_CSS.match(/\[data-hf-panel-composer="1"\]\[data-hf-preset-composer="street"\]\s*\{([^}]+)\}/)?.[1]
+  const archiveBlock = COMPOSER_PANEL_CSS.match(/\[data-hf-panel-composer="1"\]\[data-hf-preset-composer="archive"\]\s*\{([^}]+)\}/)?.[1]
+  assert.ok(streetBlock && archiveBlock, 'Expected street and archive composer token blocks')
+
+  const presets = {
+    amber: { tokens: amberTokens, dark: true, activeText: '#ffffff' },
+    street: { tokens: { ...amberTokens, ...readTokens(streetBlock) }, dark: true, activeText: '#ffffff' },
+    archive: { tokens: { ...amberTokens, ...readTokens(archiveBlock) }, dark: false, activeText: '#1b44c8' },
+  }
+
+  for (const [preset, { tokens, dark, activeText }] of Object.entries(presets)) {
+    const bg = tokens['--hc-menu']
+    const ink = tokens['--hc-pop-ink']
+    const label = tokens['--hc-pop-label']
+    const muted = tokens['--hc-pop-muted']
+    const active = tokens['--hc-active']
+
+    // Surface must be 100% opaque hex (no transparent/rgba bleed and no nested gradient IACVT)
+    assert.match(bg, /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i, `Preset ${preset} --hc-menu (${bg}) must be an opaque hex color`)
+    const bgRgb = parseColor(bg)
+    const inkRgb = parseColor(ink)
+    const labelRgb = parseColor(label)
+    const mutedRgb = parseColor(muted)
+    const activeTextRgb = parseColor(activeText)
+
+    const bgLum = rgbLuminance(bgRgb)
+    const inkLum = rgbLuminance(inkRgb)
+    if (dark) {
+      assert.ok(bgLum < 0.08, `Dark preset ${preset} --hc-menu (${bg}) must stay dark, got luminance ${bgLum}`)
+      assert.ok(inkLum > 0.7, `Dark preset ${preset} --hc-pop-ink (${ink}) must stay light, got luminance ${inkLum}`)
+    } else {
+      assert.ok(bgLum > 0.85, `Light preset ${preset} --hc-menu (${bg}) must stay light, got luminance ${bgLum}`)
+      assert.ok(inkLum < 0.08, `Light preset ${preset} --hc-pop-ink (${ink}) must stay dark, got luminance ${inkLum}`)
+    }
+    assert.ok(contrastRgb(bgRgb, inkRgb) >= 10, `Preset ${preset} primary command ink contrast must be >= 10:1`)
+    assert.ok(contrastRgb(bgRgb, labelRgb) >= 7, `Preset ${preset} group heading contrast must be >= 7:1`)
+    assert.ok(contrastRgb(bgRgb, mutedRgb) >= 4.5, `Preset ${preset} description ink contrast must be >= 4.5:1`)
+
+    // Active highlight must be a valid solid color or non-nested linear-gradient, non-transparent, visually distinct from --hc-menu, and readable under WCAG
+    assert.doesNotMatch(active, /\btransparent\b/i, `Preset ${preset} --hc-active must not be transparent`)
+    const activeStops = parseActiveStops(active)
+    assert.ok(activeStops && activeStops.length > 0, `Preset ${preset} --hc-active (${active}) must be a valid hex/rgba color or linear-gradient`)
+    assert.ok(activeStops.some((stop) => stop.a > 0), `Preset ${preset} --hc-active must not be fully transparent`)
+    const blendedActive = activeStops.map((stop) => blendOver(stop, bgRgb))
+    const maxChannelDiff = Math.max(
+      ...blendedActive.map((c) => Math.max(Math.abs(c.r - bgRgb.r), Math.abs(c.g - bgRgb.g), Math.abs(c.b - bgRgb.b))),
+    )
+    assert.ok(maxChannelDiff >= 12, `Preset ${preset} --hc-active must be visually distinct from --hc-menu (max RGB delta ${maxChannelDiff.toFixed(1)})`)
+    for (const activeBg of blendedActive) {
+      assert.ok(contrastRgb(activeBg, inkRgb) >= 4.5, `Preset ${preset} --hc-pop-ink contrast over --hc-active must be >= 4.5:1`)
+      assert.ok(contrastRgb(activeBg, activeTextRgb) >= 4.5, `Preset ${preset} active row text (${activeText}) contrast over --hc-active must be >= 4.5:1`)
+      assert.ok(contrastRgb(activeBg, labelRgb) >= 4.5, `Preset ${preset} active description (--hc-pop-label) contrast over --hc-active must be >= 4.5:1`)
+    }
+  }
 })
