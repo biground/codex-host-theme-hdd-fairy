@@ -13,10 +13,14 @@ const tokens = {
 }
 const CSS = `
 ${SCOPE} { ${Object.entries(tokens).map(([key, token]) => `--settings-${key}:var(--hf-settings-${token}) !important;`).join('')} font-family:var(--hf-font-ui) !important; font-synthesis-weight:none; }
-${SCOPE} :is(.settings-status-row, .settings-update-panel, .settings-card) { background:var(--hf-settings-bg-surface); color:var(--hf-settings-text-primary); border:1px solid var(--hf-settings-border-subtle); border-radius:var(--hf-settings-radius-card); }
+${SCOPE} :is(.settings-status-row, .settings-update-panel, .settings-about-panel, .settings-card) { background:var(--hf-settings-bg-surface); color:var(--hf-settings-text-primary); border:1px solid var(--hf-settings-border-subtle); border-radius:var(--hf-settings-radius-card); }
 ${SCOPE} .settings-extensions-state-badge { border:1px solid var(--hf-settings-border-strong); border-radius:5px 2px 5px 5px; background:var(--hf-settings-bg-recessed); color:var(--hf-settings-text-muted); box-shadow:none; font-weight:700; }
 ${SCOPE} .settings-extensions-btn-installed-disabled { border:1px solid var(--hf-settings-border-strong); border-radius:7px 2px 7px 7px; background:var(--hf-settings-bg-recessed); color:var(--hf-settings-text-muted); box-shadow:none; font-weight:700; }
 ${SCOPE} .settings-extensions-btn-installed-disabled:hover:not(:disabled) { border-color:var(--hf-settings-accent); color:var(--hf-settings-text-primary); background:var(--hf-settings-bg-elevated); }
+${SCOPE} .settings-github-pill { border:1px solid var(--hf-settings-border-strong); border-radius:999px; background:var(--hf-settings-bg-elevated); color:var(--hf-settings-text-primary); font-weight:700; }
+${SCOPE} .settings-github-pill:hover:not(:disabled) { border-color:var(--hf-settings-accent); color:var(--hf-settings-accent); }
+${SCOPE} .settings-github-pill.is-starred { border-color:var(--hf-settings-accent); background:color-mix(in srgb,var(--hf-settings-accent) 16%,var(--hf-settings-bg-recessed)); color:var(--hf-settings-accent); }
+${SCOPE} .settings-extensions-menu--sort { border:1.5px solid var(--hf-settings-border-strong); border-radius:var(--hf-settings-radius-card); background:var(--hf-settings-bg-surface); color:var(--hf-settings-text-primary); }
 ${SCOPE} :is(code, pre, .settings-command, .settings-version) { font-family:var(--hf-font-mono); font-variant-numeric:tabular-nums; }
 ${settingsControls(SCOPE)}
 `

@@ -1368,3 +1368,111 @@ test('workorder 024 slash/skills trigger menu and sibling input overlays neutral
     }
   }
 })
+
+test('CodexHost v0.32.0-v0.33.0 compatibility: group chats sidebar, collapsible user bubbles, two-col HarnessSelect, and media preview', () => {
+  const shellCss = readFileSync(path.join(ROOT, 'web/panels/shell-css.mjs'), 'utf8')
+  assert.match(shellCss, /\[data-sidebar-group-chats\]/)
+  assert.match(shellCss, /\[data-group-room-id\]\[aria-selected="true"\]/)
+  // v0.32.x sidebar selectors preserved
+  assert.match(shellCss, /\[data-sidebar-pinned\]/)
+  assert.match(shellCss, /\[data-sidebar-custom-section\]/)
+
+  const chatCss = readFileSync(path.join(ROOT, 'web/panels/chat-css.mjs'), 'utf8')
+  assert.match(chatCss, /button\[class\*="_bubbleToggle"\]/)
+  assert.match(chatCss, /\[class\*="_bubbleToggleRowExpanded"\]/)
+  assert.match(chatCss, /\[data-return-to-group\]/)
+
+  const composerCss = readFileSync(path.join(ROOT, 'web/panels/composer-css.mjs'), 'utf8')
+  assert.match(composerCss, /\[class\*="_menuTwoCol"\]/)
+  assert.match(composerCss, /:not\(\[class\*="_roleTrigger"\]\)/)
+
+  const rightbarCss = readFileSync(path.join(ROOT, 'web/panels/rightbar-css.mjs'), 'utf8')
+  // Both v0.32.x data-video-preview and v0.33.0 data-audio-preview / data-media-preview supported
+  assert.match(rightbarCss, /\[data-video-preview\]/)
+  assert.match(rightbarCss, /\[data-audio-preview\]/)
+  assert.match(rightbarCss, /\[data-media-preview\]/)
+})
+
+test('CodexHost v0.33.0-v0.34.0 compatibility: grouped settings nav, SSH auth modal/setup, DownloadTray, and QueueDock drag-reorder', () => {
+  const settingsCss = readFileSync(path.join(ROOT, 'web/panels/settings-css.mjs'), 'utf8')
+  assert.match(settingsCss, /\[role="dialog"\]\[class\*="_sshAuthModal"\]/)
+  assert.match(settingsCss, /\[class\*="_navGroupLabel"\]/)
+  assert.match(settingsCss, /button\[aria-current="true"\] \[class\*="_navIcon"\]/)
+  assert.match(settingsCss, /\[class\*="_navBadge"\]/)
+  assert.match(settingsCss, /\[class\*="_sshSetupCard"\]/)
+  assert.match(settingsCss, /pre\[class\*="_sshPromptPre"\]/)
+  // v0.33.0 settings nav & modal selectors preserved
+  assert.match(settingsCss, /button\[class\*="_navCell"\]/)
+  assert.match(settingsCss, /\[role="dialog"\]\[class\*="_addModal"\]/)
+
+  const shadowSrc = readFileSync(path.join(ROOT, 'web/panels/settings-shadow.mjs'), 'utf8')
+  assert.match(shadowSrc, /\.settings-about-panel/)
+
+  const composerCss = readFileSync(path.join(ROOT, 'web/panels/composer-css.mjs'), 'utf8')
+  // Both v0.33.0 queue _header and v0.34.0 drag _handle / [data-dragging] supported
+  assert.match(composerCss, /\[data-queue-dock\] \[class\*="_header"\]/)
+  assert.match(composerCss, /\[data-queue-dock\] button\[class\*="_handle"\]/)
+  assert.match(composerCss, /\[data-queue-dock\] \[class\*="_row"\]\[data-dragging\]/)
+
+  const rightbarCss = readFileSync(path.join(ROOT, 'web/panels/rightbar-css.mjs'), 'utf8')
+  assert.match(rightbarCss, /aside\[data-download-tray\] > \[class\*="_card"\]/)
+  assert.match(rightbarCss, /aside\[data-download-tray\] > button\[class\*="_collapsedPill"\]/)
+  assert.match(rightbarCss, /aside\[data-download-tray\] \[class\*="_progressFill"\]/)
+})
+
+test('CodexHost v0.35.0-v0.36.0 compatibility: QuotaFloatingOrb, CLI updates popover, SplitConversationLayout, GroupMemoryModal, SyncMeshTopology, SelectField, and GitHub Star pill', () => {
+  const rightbarCss = readFileSync(path.join(ROOT, 'web/panels/rightbar-css.mjs'), 'utf8')
+  assert.match(rightbarCss, /\[class\*="_viewportAnchor"\]:has\(\[data-quota-orb="dock"\]\)/)
+  assert.match(rightbarCss, /\[data-quota-orb-popover\]\[role="dialog"\]/)
+
+  const shellCss = readFileSync(path.join(ROOT, 'web/panels/shell-css.mjs'), 'utf8')
+  assert.match(shellCss, /\[data-cli-updates-hint\]/)
+  assert.match(shellCss, /\[data-cli-updates-popover\]\[role="dialog"\]/)
+  assert.match(shellCss, /\[data-split-pane="true"\]\[data-split-focused="true"\]::before/)
+  assert.match(shellCss, /\[data-split-divider\]/)
+
+  const settingsCss = readFileSync(path.join(ROOT, 'web/panels/settings-css.mjs'), 'utf8')
+  assert.match(settingsCss, /button\[aria-haspopup="listbox"\]:not\(:has\(\[class\*="_chevron"\]\)\)/)
+  assert.match(settingsCss, /\[data-sync-mesh-topology\]/)
+  assert.match(settingsCss, /textarea\[data-group-memory-textarea\]/)
+  assert.match(settingsCss, /\[role="dialog"\]\[class\*="_modal"\]:has\(\[class\*="_modeTabs"\]\)/)
+
+  const shadowSrc = readFileSync(path.join(ROOT, 'web/panels/settings-shadow.mjs'), 'utf8')
+  assert.match(shadowSrc, /\.settings-github-pill/)
+  assert.match(shadowSrc, /\.settings-extensions-menu--sort/)
+})
+
+test('CodexHost v0.36.0-v0.37.1 compatibility: native Git Workbench, GroupMemberHandoffModal, Leader Mode, scroll-to-bottom, project drop target, NavigationVisibilityRow, and explicit SyncMesh links', () => {
+  const rightbarCss = readFileSync(path.join(ROOT, 'web/panels/rightbar-css.mjs'), 'utf8')
+  assert.match(rightbarCss, /\[data-git-layout\]/)
+  assert.match(rightbarCss, /\[data-git-layout\] \[class\*="_commitMenu"\]\[role="menu"\]/)
+  assert.match(rightbarCss, /\[data-git-layout\] \[data-repo-active\]/)
+  // v0.36.0 rightbar selectors preserved
+  assert.match(rightbarCss, /\[data-quota-orb-popover\]\[role="dialog"\]/)
+
+  const chatCss = readFileSync(path.join(ROOT, 'web/panels/chat-css.mjs'), 'utf8')
+  assert.match(chatCss, /:is\(\[data-handoff-modal\], \[data-group-member-handoff-modal\]\)/)
+  assert.match(chatCss, /\[data-group-leader-badge\]/)
+  assert.match(chatCss, /button\[data-group-scroll-to-bottom\]/)
+  assert.match(chatCss, /\[data-group-stop-error-banner="true"\]/)
+
+  const shellCss = readFileSync(path.join(ROOT, 'web/panels/shell-css.mjs'), 'utf8')
+  assert.match(shellCss, /\[class\*="_projectDropTarget"\]/)
+  assert.match(shellCss, /\[data-section-drop-target\]/)
+
+  const settingsCss = readFileSync(path.join(ROOT, 'web/panels/settings-css.mjs'), 'utf8')
+  assert.match(settingsCss, /div\[class\*="_pills"\]\[role="group"\] button\[class\*="_pill"\]\[aria-pressed="true"\]/)
+  assert.match(settingsCss, /\[class\*="_syncLinksList"\] \[data-link-key\]\[data-selected="true"\]/)
+  assert.match(settingsCss, /\[data-sync-mesh-topology\]/)
+})
+
+test('sidebar Cassette Blueprint (Plan C) removes rounded 3D nested boxes and applies zero-radius wireframe rules across presets', () => {
+  const shellCss = readFileSync(path.join(ROOT, 'web/panels/shell-css.mjs'), 'utf8')
+  const webCss = readFileSync(path.join(ROOT, 'web/style.css'), 'utf8')
+  const settingsCss = readFileSync(path.join(ROOT, 'web/panels/settings-css.mjs'), 'utf8')
+  assert.match(shellCss, /:is\(\[data-sidebar-group\], \[data-sidebar-pinned\], \[data-sidebar-custom-section\]\),\s*&\s*\[data-sidebar-group-chats\],\s*&\s*\[data-section-drop-unsectioned\]:has\(> \[data-row-key\^="section:"\]\) \{[^}]*border-radius:\s*0;[^}]*box-shadow:\s*none;/)
+  assert.match(shellCss, /\[data-sidebar-custom-section\] \[data-sidebar-group\],\s*&\s*\[data-section-drop-unsectioned\]:has\(> \[data-row-key\^="section:"\]\) \[data-sidebar-group\]:has\(\[data-row-key\^="workspace:"\] > \[class\*="_slot"\]\) \{[^}]*border-left:\s*1px dashed/)
+  assert.match(shellCss, /\[data-row-key\]\[role="treeitem"\]:not\(\[data-row-key\^="section:"\]\)\[aria-selected="true"\] \{[^}]*border-radius:\s*0;[^}]*clip-path:\s*polygon\(/)
+  assert.match(webCss, /:is\(\[data-sidebar-group\], \[data-sidebar-pinned\]\) \{[^}]*border-radius:\s*0;/)
+  assert.match(settingsCss, /:is\(\[data-web-extension\]\[class\*="_featuredCard"\], \[data-web-extension\]\[class\*="_rowCard"\]\) \{[^}]*margin:\s*0;/)
+})

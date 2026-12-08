@@ -379,20 +379,21 @@ html:is([data-cx-ext-hdd-fairy-theme-dark], [data-cx-ext-hdd-fairy-theme-light])
 html:is([data-cx-ext-hdd-fairy-theme-dark], [data-cx-ext-hdd-fairy-theme-light])[data-hf-panel-shell="1"] :is([data-sidebar-group], [data-sidebar-pinned]) {
   box-sizing: border-box;
   margin: 6px 0 10px;
-  padding: 4px;
-  border: 2px solid #363638;
-  border-radius: 14px;
-  background: #101013;
+  padding: 4px 0;
+  border: 0;
+  border-top: 1px solid #2b2d34;
+  border-radius: 0;
+  background: transparent;
 }
 
 html:is([data-cx-ext-hdd-fairy-theme-dark], [data-cx-ext-hdd-fairy-theme-light])[data-hf-panel-shell="1"] [data-row-key^="workspace:"] > [class*="_slot"] {
   box-sizing: border-box;
-  width: 26px;
-  height: 26px;
-  border: 2px solid currentColor;
-  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  border: 1px solid currentColor;
+  border-radius: 0;
   color: #84858b;
-  background: #ffffff05;
+  background: transparent;
 }
 
 html[data-cx-ext-hdd-fairy-theme-light][data-hf-panel-shell="1"] [data-row-key^="workspace:"] > [class*="_slot"] {
@@ -414,15 +415,15 @@ html:is([data-cx-ext-hdd-fairy-theme-dark], [data-cx-ext-hdd-fairy-theme-light])
 }
 
 html[data-cx-ext-hdd-fairy-theme-dark][data-hf-panel-shell="1"] [data-row-key^="workspace:"][aria-expanded="true"] > [class*="_slot"] {
-  color: #8582df;
-  background: #635cc22e;
-  box-shadow: 0 0 9px #6862ce55, inset 0 0 8px #6862ce22;
+  color: #f8cb29;
+  background: rgba(248, 203, 41, 0.10);
+  box-shadow: none;
 }
 
 html[data-cx-ext-hdd-fairy-theme-light][data-hf-panel-shell="1"] [data-row-key^="workspace:"][aria-expanded="true"] > [class*="_slot"] {
   color: #2455e7;
-  background: rgba(36, 85, 231, 0.12);
-  box-shadow: 0 0 0 2px rgba(36, 85, 231, 0.14);
+  background: rgba(36, 85, 231, 0.10);
+  box-shadow: none;
 }
 
 html[data-cx-ext-hdd-fairy-theme-dark][data-hf-panel-shell="1"] [data-row-key][role="treeitem"][aria-selected="true"] {
@@ -1341,9 +1342,9 @@ html[data-cx-ext-hdd-fairy-theme-light] .hf-hdd-greeting::before {
 
   html:is([data-cx-ext-hdd-fairy-theme-dark], [data-cx-ext-hdd-fairy-theme-light])[data-hf-panel-shell="1"] [data-sidebar-group],
   html:is([data-cx-ext-hdd-fairy-theme-dark], [data-cx-ext-hdd-fairy-theme-light])[data-hf-panel-shell="1"] [data-sidebar-pinned] {
-    border-width: 1px;
+    border-top-width: 1px;
     margin-block: 6px;
-    padding: 4px;
+    padding: 4px 0;
   }
 
   html:is([data-cx-ext-hdd-fairy-theme-dark], [data-cx-ext-hdd-fairy-theme-light])[data-hf-panel-chat="1"][data-cx-ext-hdd-fairy-hero] [data-conversation-content][data-content-phase="hero"]::after {

@@ -92,7 +92,9 @@ ${R} [data-composer-seat] [class*="_anchor"] :is([class*="_removed"],[class*="_d
 ${R} [data-queue-dock] { position:relative; z-index:1; margin-bottom:calc(0px - var(--dsh-composer-stack-gap, 6px) - 3px); }
 ${R} [data-queue-dock] > [class*="_panel"] { background:var(--hc-queue); color:#f4f1e8; border:1.5px solid var(--hf-composer-accent); border-radius:14px 14px 0 0; }
 ${R} [data-queue-dock] [class*="_header"] { min-height:36px; color:inherit; font-weight:800; }
-${R} [data-queue-dock] [class*="_list"] { max-height:180px; overflow-y:auto; }
+${R} [data-queue-dock] [class*="_list"] { max-height:min(30dvh, 220px); overflow-y:auto; }
+${R} [data-queue-dock] button[class*="_handle"] { color:var(--hc-pop-muted); }
+${R} [data-queue-dock] [class*="_row"][data-dragging] { background:var(--hc-active); border-radius:8px; box-shadow:inset 2.5px 0 var(--hf-composer-accent); }
 ${R} [data-queue-dock] [class*="_preview"] { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 ${R} [data-queue-dock] [data-submission-echo] { opacity:.72; }
 ${R} [data-queue-dock] [class*="_actions"] button { min-width:26px; min-height:26px; border:1px solid #ffffff30; border-radius:7px; background:#14151a; color:#f4f1e8; }
@@ -145,12 +147,17 @@ ${PERM_MENU} {
 ${PERM_MENU} > [class*="_material"] { display:none !important; }
 ${PERM_MENU} [class*="_description"] { color:var(--hc-pop-muted); font-size:11.5px; }
 ${PERM_MENU} [class*="_dangerous"] { color:#ff9852; }
-/* Unified v0.28.1 HarnessSelect portal menu (100% opaque surface, hazard top bar, zero bleed). */
+/* Unified v0.28.1-v0.33.0 HarnessSelect portal menu (100% opaque surface, hazard top bar, zero bleed, single & two-column). */
 ${HARNESS_MENU} {
   padding:11px 6px 6px; border:var(--hc-pop-border); border-radius:var(--hc-pop-radius);
   background:var(--hf-composer-hazard-stripe) top left/100% 3.5px no-repeat,var(--hc-pop-bg);
   box-shadow:var(--hc-pop-shadow); color:var(--hc-pop-ink); backdrop-filter:none; -webkit-backdrop-filter:none; overflow:hidden;
 }
+${HARNESS_MENU}[class*="_menuTwoCol"] { padding:4px 0 0; }
+${HARNESS_MENU}[class*="_menuTwoCol"] [class*="_harnessColumn"] { border-left-color:var(--hc-pop-rule); }
+${HARNESS_MENU}[class*="_menuTwoCol"] > [role="presentation"]:not(:has(> [class*="_columns"])) { border-top-color:var(--hc-pop-rule); }
+${HARNESS_MENU}[class*="_menuTwoCol"] [class*="_columnTitle"] { color:var(--hf-composer-accent); font:800 10.5px/15px var(--hf-font-mono); letter-spacing:.06em; text-transform:uppercase; }
+${HARNESS_MENU}[class*="_menuTwoCol"] [class*="_roleSub"] { color:var(--hc-pop-muted); }
 ${HARNESS_MENU} > [class*="_material"] { display:none !important; }
 ${HARNESS_MENU} [class*="_rowButton"] { border-radius:8px 3px 8px 8px; background:transparent; color:var(--hc-pop-ink); font-family:var(--hf-font-ui); font-weight:600; box-shadow:none; transition:background-color 120ms ease,color 120ms ease,box-shadow 120ms ease; }
 ${HARNESS_MENU} [class*="_rowButton"]:is(:hover,:focus-visible):not(:disabled) { background:var(--hc-active); color:var(--hc-pop-ink); box-shadow:inset 3px 0 var(--hf-composer-accent); }
@@ -319,7 +326,7 @@ ${R}[data-hf-preset-composer="archive"] [data-composer-dock] :is([class*="_ringT
   ${R} [data-conversation-content] [data-phone-toolbar] [class*="_controls"] > div[class*="_root"] { flex:0 1 auto; min-width:0; }
   ${R} [data-conversation-content] [data-phone-toolbar] [class*="_controls"] > span[class*="_root"] { flex:0 0 auto; }
   ${R} [data-conversation-content] [data-phone-toolbar] [class*="_controls"] button[class*="_trigger"] { min-width:0; max-width:100%; }
-  ${R} [data-conversation-content] [data-phone-toolbar] [class*="_controls"] > span[class*="_root"] > button[class*="_trigger"] { flex:0 0 auto; width:34px; height:34px; padding:0; }
+  ${R} [data-conversation-content] [data-phone-toolbar] [class*="_controls"] > span[class*="_root"] > button[class*="_trigger"]:not([class*="_roleTrigger"]) { flex:0 0 auto; width:34px; height:34px; padding:0; }
   ${R} [data-conversation-content] [data-phone-toolbar] [class*="_controls"] [class*="_triggerLabel"] { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   ${R} [data-composer-dock] { gap:5px; padding-inline:2px; }
   ${R} [data-composer-dock] [data-composer-stat] { max-width:min(220px,54vw); }
