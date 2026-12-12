@@ -138,6 +138,28 @@ ${ROOT} {
 & button[data-group-scroll-to-bottom] { border: 1.5px solid var(--hf-chat-border-strong); border-radius: 999px; background: var(--hf-chat-bg-elevated); color: var(--hf-chat-text-primary); box-shadow: var(--hf-chat-shadow-card); }
 & button[data-group-scroll-to-bottom]:hover { border-color: var(--hf-chat-accent); color: var(--hf-chat-accent); }
 & [data-group-stop-error-banner="true"] { border: 1px solid var(--hf-chat-danger); border-left: 3.5px solid var(--hf-chat-danger); background: color-mix(in srgb, var(--hf-chat-danger) 10%, var(--hf-chat-bg-recessed)); color: var(--hf-chat-danger); }
+/* v0.38.0-v0.39.0 FloatingSummaryIsland, GroupSubsessionsMenu & GroupSenderFilter */
+& [data-floating-summary-island] { --csp-bg: var(--hf-chat-bg-surface); --csp-ring: var(--hf-chat-border-strong); --csp-shadow: var(--hf-chat-shadow-card); border: 1.5px solid var(--hf-chat-border-strong); border-top: 3px solid var(--hf-chat-accent); border-radius: var(--hf-chat-radius-card); background: var(--hf-chat-bg-surface); color: var(--hf-chat-text-primary); font-family: var(--hf-font-ui); }
+& [data-floating-summary-island] [data-summary-island-section] [class*="_sectionTitle"] { color: var(--hf-chat-text-muted); font-family: var(--hf-font-mono); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+& [data-floating-summary-island] [data-summary-island-action]:hover { color: var(--hf-chat-accent); }
+& [data-floating-summary-island] [data-summary-island-diff-stats] { font-family: var(--hf-font-mono); font-weight: 700; }
+& button[data-summary-island-toggle] { border: 1px solid transparent; border-radius: 8px 3px 8px 8px; color: var(--hf-chat-text-muted); }
+& button[data-summary-island-toggle]:hover,
+& button[data-summary-island-toggle][aria-expanded="true"] { border-color: var(--hf-chat-accent); background: color-mix(in srgb, var(--hf-chat-accent) 14%, var(--hf-chat-bg-elevated)); color: var(--hf-chat-accent); }
+& [data-group-subsessions-trigger] { border: 1px solid color-mix(in srgb, var(--hf-chat-accent) 44%, var(--hf-chat-border-strong)); border-radius: 7px 2px 7px 7px; background: color-mix(in srgb, var(--hf-chat-accent) 12%, var(--hf-chat-bg-recessed)); color: var(--hf-chat-text-primary); font-family: var(--hf-font-mono); font-weight: 700; }
+& [data-group-subsessions-trigger]:hover { border-color: var(--hf-chat-accent); color: var(--hf-chat-accent); }
+& [data-group-subsessions-popover] { background: var(--hf-chat-bg-surface); color: var(--hf-chat-text-primary); border-radius: var(--hf-chat-radius-card); font-family: var(--hf-font-ui); }
+& [data-group-subsessions-popover] [data-group-subsession-item]:hover,
+& [data-group-subsessions-popover] [data-group-subsessions-show-all]:hover { background: var(--hf-chat-bg-elevated); color: var(--hf-chat-accent); }
+& button[data-group-filter-btn][data-filter-active="true"] { border-color: var(--hf-chat-accent); background: color-mix(in srgb, var(--hf-chat-accent) 16%, var(--hf-chat-bg-elevated)); color: var(--hf-chat-accent); font-weight: 700; }
+& button[data-group-filter-clear] { color: var(--hf-chat-text-muted); }
+& button[data-group-filter-clear]:hover { color: var(--hf-chat-danger); }
+& [data-group-member-pill][data-group-member-filtered="true"] { border-color: var(--hf-chat-accent); box-shadow: inset 3px 0 var(--hf-chat-accent); background: color-mix(in srgb, var(--hf-chat-accent) 12%, var(--hf-chat-bg-elevated)); }
+/* v0.40.0 Group Chat in-place member session reset controls & partial result list */
+& button[class*="_resetMembersBtn"] { border: 1px solid var(--hf-chat-border-strong); border-radius: 7px 2px 7px 7px; background: var(--hf-chat-bg-elevated); color: var(--hf-chat-text-primary); font-weight: 700; }
+& button[class*="_resetMembersBtn"]:hover:not(:disabled) { border-color: var(--hf-chat-accent); color: var(--hf-chat-accent); }
+& [class*="_resetResultList"] { background: var(--hf-chat-bg-recessed); border: 1px solid var(--hf-chat-border-subtle); border-radius: 8px; }
+& [class*="_resetResultFailure"] { color: var(--hf-chat-danger); }
 /* CompactionCommandCard (CompactionItem + GenericCommandCard + compact_context tool card) — H.D.D tactical receipt bar */
 & div[class*="_compactionRow"] { --dsh-compaction-header-height: 38px; padding: 3px 0; }
 & div[class*="_compactionRow"] button[class*="_compactionButton"],

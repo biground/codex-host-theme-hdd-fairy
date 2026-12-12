@@ -49,7 +49,7 @@ test('panel presets follow the global selection while preserving explicit legacy
     assert.equal(normalizeSettings({ webUsagePreset: preset }).webUsagePreset, preset)
   }
   const manifest = JSON.parse(readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'))
-  assert.equal(manifest.version, '2.2.2')
+  assert.equal(manifest.version, '2.3.0')
   assert.equal(JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version, manifest.version)
   assert.equal(manifest.settingsSchema.length, 24)
   assert.deepEqual(Object.fromEntries(manifest.settingsSchema.map(({ key, default: value }) => [key, value])), DEFAULT_SETTINGS)
@@ -1475,4 +1475,95 @@ test('sidebar Cassette Blueprint (Plan C) removes rounded 3D nested boxes and ap
   assert.match(shellCss, /\[data-row-key\]\[role="treeitem"\]:not\(\[data-row-key\^="section:"\]\)\[aria-selected="true"\] \{[^}]*border-radius:\s*0;[^}]*clip-path:\s*polygon\(/)
   assert.match(webCss, /:is\(\[data-sidebar-group\], \[data-sidebar-pinned\]\) \{[^}]*border-radius:\s*0;/)
   assert.match(settingsCss, /:is\(\[data-web-extension\]\[class\*="_featuredCard"\], \[data-web-extension\]\[class\*="_rowCard"\]\) \{[^}]*margin:\s*0;/)
+})
+
+test('CodexHost v0.38.0-v0.39.0 compatibility: FloatingSummaryIsland, GroupQueueDock, GroupSubsessionsMenu, GroupSenderFilter, GroupMemoryPanel, DocumentOpenWith, Extension Likes, and ThreadTree moreChildren', () => {
+  const chatCss = readFileSync(path.join(ROOT, 'web/panels/chat-css.mjs'), 'utf8')
+  assert.match(chatCss, /\[data-floating-summary-island\]/)
+  assert.match(chatCss, /button\[data-summary-island-toggle\]/)
+  assert.match(chatCss, /\[data-group-subsessions-popover\]/)
+  assert.match(chatCss, /button\[data-group-filter-btn\]\[data-filter-active="true"\]/)
+
+  const composerCss = readFileSync(path.join(ROOT, 'web/panels/composer-css.mjs'), 'utf8')
+  assert.match(composerCss, /\[data-group-queue-dock\]/)
+  assert.match(composerCss, /\[data-group-queue-stage="queued"\]\[data-dragging="true"\]/)
+
+  const rightbarCss = readFileSync(path.join(ROOT, 'web/panels/rightbar-css.mjs'), 'utf8')
+  assert.match(rightbarCss, /\[data-group-memory-panel\]/)
+  assert.match(rightbarCss, /\[class\*="_split"\]:has\(\[class\*="_splitChevron"\]\)/)
+
+  const settingsCss = readFileSync(path.join(ROOT, 'web/panels/settings-css.mjs'), 'utf8')
+  assert.match(settingsCss, /button\[data-extension-like-button\]\[data-liked="true"\]/)
+  assert.match(settingsCss, /\[data-directory-breadcrumbs\]/)
+  // v0.36-v0.38 GroupMemoryModal fallback preserved alongside v0.38+ rightbar panel
+  assert.match(settingsCss, /textarea\[data-group-memory-textarea\]/)
+
+  const shellCss = readFileSync(path.join(ROOT, 'web/panels/shell-css.mjs'), 'utf8')
+  assert.match(shellCss, /button\[class\*="_moreChildren"\]/)
+  assert.match(shellCss, /button\[class\*="_sectionNewSessionButton"\]/)
+})
+
+test('CodexHost v0.40.0-v0.41.0 compatibility: custom interface/code fonts, FontFamilyRow, SidebarStarCard, ExtensionStarBackfillCard, Group member reset, and Sidebar Browser port-forward bar', () => {
+  const tokensSrc = readFileSync(path.join(ROOT, 'web/panels/tokens.mjs'), 'utf8')
+  assert.match(tokensSrc, /\[data-dsh-ui-font\]/)
+  assert.match(tokensSrc, /--dsh-ui-font-family/)
+  assert.match(tokensSrc, /\[data-dsh-code-font\]/)
+  assert.match(tokensSrc, /--ds-font-family-code/)
+
+  const webCss = readFileSync(path.join(ROOT, 'web/style.css'), 'utf8')
+  assert.match(webCss, /\[data-dsh-ui-font\]/)
+  assert.match(webCss, /\[data-dsh-code-font\] :is\(pre, code, kbd, samp\)/)
+
+  const shellCss = readFileSync(path.join(ROOT, 'web/panels/shell-css.mjs'), 'utf8')
+  assert.match(shellCss, /\[role="group"\]\[class\*="_card"\]:has\(button\[class\*="_starButton"\]\)/)
+  assert.match(shellCss, /button\[class\*="_starButton"\]/)
+
+  const settingsCss = readFileSync(path.join(ROOT, 'web/panels/settings-css.mjs'), 'utf8')
+  assert.match(settingsCss, /\[class\*="_inputRow"\] button\[class\*="_clearButton"\]/)
+  assert.match(settingsCss, /\[data-extension-star-backfill\]\[role="dialog"\]/)
+
+  const chatCss = readFileSync(path.join(ROOT, 'web/panels/chat-css.mjs'), 'utf8')
+  assert.match(chatCss, /button\[class\*="_resetMembersBtn"\]/)
+  assert.match(chatCss, /\[class\*="_resetResultList"\]/)
+
+  const rightbarCss = readFileSync(path.join(ROOT, 'web/panels/rightbar-css.mjs'), 'utf8')
+  assert.match(rightbarCss, /\[class\*="_forwardNotice"\]/)
+  assert.match(rightbarCss, /button\[class\*="_forwardSwitch"\]/)
+})
+
+test('CodexHost v0.41.0-v0.42.0 compatibility: Sidebar BrowserChoiceRow selector pill and Harness connection enablement switch/disabled row while preserving v0.41.0 selectors', () => {
+  const settingsCss = readFileSync(path.join(ROOT, 'web/panels/settings-css.mjs'), 'utf8')
+  assert.match(settingsCss, /\[data-shortcut-modal="settings"\] button\[class\*="_selector"\]\[aria-haspopup="menu"\]/)
+  assert.match(settingsCss, /\[data-hf-preset-settings="archive"\] \[data-shortcut-modal="settings"\] button\[class\*="_selector"\]\[aria-haspopup="menu"\]/)
+  // v0.41.0 selectors preserved alongside v0.42.0 additions
+  assert.match(settingsCss, /\[data-extension-star-backfill\]\[role="dialog"\]/)
+
+  const shadowSrc = readFileSync(path.join(ROOT, 'web/panels/settings-shadow.mjs'), 'utf8')
+  assert.match(shadowSrc, /\.settings-connection-row\[data-connection-disabled="true"\]/)
+  assert.match(shadowSrc, /\[data-connection-enablement\] label/)
+})
+
+test('CodexHost v0.42.0-v0.43.1 compatibility: DockKit separated pane header/frame & overflow menu, RelatedThreadViewer, sidebar glide pill, Relay v2 banner/modal, and collapsible connection group divider while preserving v0.42.0 selectors', () => {
+  const rightbarCss = readFileSync(path.join(ROOT, 'web/panels/rightbar-css.mjs'), 'utf8')
+  assert.match(rightbarCss, /:is\(\[data-dockkit-pane\]\[data-dockkit-pane-active\], \[data-dockkit-pane-header\]\[data-dockkit-pane-active\]\) > \[data-dockkit-strip\]/)
+  assert.match(rightbarCss, /\[data-dockkit-overflow-button\]/)
+  assert.match(rightbarCss, /\[data-dockkit-pane-frame\]/)
+  assert.match(rightbarCss, /\[data-related-thread-list\]/)
+  assert.match(rightbarCss, /--orb-indicator-muted:/)
+
+  const shellCss = readFileSync(path.join(ROOT, 'web/panels/shell-css.mjs'), 'utf8')
+  assert.match(shellCss, /--dsh-shell-surface:/)
+  assert.match(shellCss, /\[role="tree"\] \[class\*="_glidePill"\]/)
+  assert.match(shellCss, /\[role="tree"\]\[data-glide-active="true"\]/)
+
+  const settingsCss = readFileSync(path.join(ROOT, 'web/panels/settings-css.mjs'), 'utf8')
+  assert.match(settingsCss, /\[data-relay-v2-jump-banner\]/)
+  assert.match(settingsCss, /\[data-relay-v2-migration-phase\]/)
+  assert.match(settingsCss, /\[class\*="_v2UpgradeCard"\]/)
+  // v0.42.0 selector preserved
+  assert.match(settingsCss, /\[data-shortcut-modal="settings"\] button\[class\*="_selector"\]\[aria-haspopup="menu"\]/)
+
+  const shadowSrc = readFileSync(path.join(ROOT, 'web/panels/settings-shadow.mjs'), 'utf8')
+  assert.match(shadowSrc, /\.settings-connection-group-divider--toggle/)
+  assert.match(shadowSrc, /\.settings-connection-row__group-toggle:hover:not\(:disabled\)/)
 })

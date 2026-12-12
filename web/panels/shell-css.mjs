@@ -235,8 +235,27 @@ ${ROOT} [data-split-pane="true"][data-split-focused="true"]::before { background
 ${ROOT} [data-split-divider] { background: var(--hf-shell-border-subtle); }
 ${ROOT} [data-split-divider] [class*="_dividerHandle"]::after { background: var(--hf-shell-accent); }
 ${ROOT} [data-split-drop-preview] { border-color: var(--hf-shell-accent); background: color-mix(in srgb, var(--hf-shell-accent) 12%, transparent); }
+/* v0.38.0-v0.39.0 paginated thread-tree moreChildren button & custom section quick new-session button */
+${ROOT} [data-cx-region="sidebar"] button[class*="_moreChildren"] { color: var(--hf-shell-text-muted); font-family: var(--hf-font-mono); font-weight: 700; border-radius: 0; }
+${ROOT} [data-cx-region="sidebar"] button[class*="_moreChildren"]:hover:not(:disabled) { color: var(--hf-shell-accent); background: var(--hf-shell-bg-elevated); }
+${ROOT} [data-cx-region="sidebar"] button[class*="_sectionNewSessionButton"] { color: var(--hf-shell-text-muted); }
+${ROOT} [data-cx-region="sidebar"] button[class*="_sectionNewSessionButton"]:hover { color: var(--hf-shell-accent); background: var(--hf-shell-bg-elevated); }
+/* v0.41.0 SidebarStarCard */
+${ROOT} [data-cx-region="sidebar"] [role="group"][class*="_card"]:has(button[class*="_starButton"]) { border: 1px solid var(--hf-shell-border-strong); border-left: 3px solid var(--hf-shell-accent); border-radius: 0; background: var(--hf-shell-bg-surface); color: var(--hf-shell-text-primary); box-shadow: none; font-family: var(--hf-font-ui); }
+${ROOT} [data-cx-region="sidebar"] [role="group"][class*="_card"]:has(button[class*="_starButton"]) [class*="_repo"] { color: var(--hf-shell-text-muted); font-family: var(--hf-font-mono); }
+${ROOT} [data-cx-region="sidebar"] [role="group"][class*="_card"]:has(button[class*="_starButton"]) button[class*="_starButton"] { border: 1px solid var(--hf-shell-accent); border-radius: 0; background: color-mix(in srgb, var(--hf-shell-accent) 12%, var(--hf-shell-bg-recessed)); color: var(--hf-shell-text-primary); font-weight: 700; }
+${ROOT} [data-cx-region="sidebar"] [role="group"][class*="_card"]:has(button[class*="_starButton"]) button[class*="_starButton"]:hover:not(:disabled) { background: var(--hf-shell-accent); color: var(--hf-shell-accent-contrast); }
+${ROOT} [data-cx-region="sidebar"] [role="group"][class*="_card"]:has(button[class*="_starButton"]) button[class*="_closeButton"] { color: var(--hf-shell-text-muted); }
+${ROOT} [data-cx-region="sidebar"] [role="group"][class*="_card"]:has(button[class*="_starButton"]) button[class*="_closeButton"]:hover { color: var(--hf-shell-accent); background: var(--hf-shell-bg-elevated); }
+${ROOT}[data-hf-preset-shell="street"] [data-cx-region="sidebar"] [role="group"][class*="_card"]:has(button[class*="_starButton"]) { border: 1px solid #363a42; border-left: 3px solid #c8ff00; background: #14171d; }
+${ROOT}[data-hf-preset-shell="archive"] [data-cx-region="sidebar"] [role="group"][class*="_card"]:has(button[class*="_starButton"]) { border: 1px solid #cfd7e6; border-left: 3px solid #2455e7; background: #ffffff; color: #14171f; }
 ${ROOT}[data-hf-preset-shell="street"] [data-cli-updates-popover][role="dialog"] { border: 2px solid #050507; box-shadow: 4px 4px 0 #c8ff00; }
 ${ROOT}[data-hf-preset-shell="archive"] [data-cli-updates-popover][role="dialog"] { background: #ffffff; border-color: #2455e7; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14); }
+/* v0.43.0-v0.43.1 rounded canvas shell surface & sidebar compositor glide hover pill */
+${ROOT} [data-cx-region="app"] { --dsh-shell-surface: var(--dsw-specific-sidebar-fill); --dsh-main-seam-border: var(--hf-shell-border-subtle); }
+${ROOT} [data-cx-region="sidebar"] [role="tree"] [class*="_glidePill"] { border-radius: 0; background: var(--hf-shell-bg-elevated); box-shadow: inset 2px 0 var(--hf-shell-accent); }
+${ROOT} [data-cx-region="sidebar"] [role="tree"][data-glide-active="true"] [data-row-key][role="treeitem"]:not([data-row-key^="section:"]):not([aria-selected="true"]):not([class*="_menuOpen"]):hover { background: transparent; box-shadow: none; }
+${ROOT}[data-hf-preset-shell="archive"] [data-cx-region="sidebar"] [role="tree"] [class*="_glidePill"] { background: #e4e9f4; box-shadow: inset 2px 0 #2455e7; }
 @media (prefers-reduced-motion: reduce) { ${ROOT} [data-session-status="ongoing"] :is([data-state="ongoing"], [data-state="ongoing"]::before, [data-state="ongoing"]::after) { animation: none; } }
 `
 

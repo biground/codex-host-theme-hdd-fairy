@@ -21,6 +21,12 @@ ${SCOPE} .settings-github-pill { border:1px solid var(--hf-settings-border-stron
 ${SCOPE} .settings-github-pill:hover:not(:disabled) { border-color:var(--hf-settings-accent); color:var(--hf-settings-accent); }
 ${SCOPE} .settings-github-pill.is-starred { border-color:var(--hf-settings-accent); background:color-mix(in srgb,var(--hf-settings-accent) 16%,var(--hf-settings-bg-recessed)); color:var(--hf-settings-accent); }
 ${SCOPE} .settings-extensions-menu--sort { border:1.5px solid var(--hf-settings-border-strong); border-radius:var(--hf-settings-radius-card); background:var(--hf-settings-bg-surface); color:var(--hf-settings-text-primary); }
+${SCOPE} .settings-connection-row[data-connection-disabled="true"] .settings-connection-row__identity { opacity:.62; }
+${SCOPE} [data-connection-enablement] label { color:var(--hf-settings-text-primary); font-weight:600; }
+${SCOPE} [data-connection-enablement] [role="status"] { color:var(--hf-settings-text-muted); }
+${SCOPE} .settings-connection-group-divider--toggle { color:var(--hf-settings-text-muted); font-family:var(--hf-font-mono); font-weight:700; }
+${SCOPE} .settings-connection-group-divider--toggle:hover { color:var(--hf-settings-accent); background:var(--hf-settings-bg-elevated); }
+${SCOPE} .settings-connection-row__group-toggle:hover:not(:disabled) { color:var(--hf-settings-accent); background:var(--hf-settings-bg-elevated); }
 ${SCOPE} :is(code, pre, .settings-command, .settings-version) { font-family:var(--hf-font-mono); font-variant-numeric:tabular-nums; }
 ${settingsControls(SCOPE)}
 `

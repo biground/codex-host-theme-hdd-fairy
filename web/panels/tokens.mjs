@@ -93,6 +93,12 @@ ${ROOT} {
   --hf-font-mono: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
   ${declarations(PRESETS.amber)}
 }
+${ROOT}[data-dsh-ui-font] {
+  --hf-font-ui: var(--dsh-ui-font-family, var(--dsw-font-family));
+}
+${ROOT}[data-dsh-code-font] {
+  --hf-font-mono: var(--ds-font-family-code);
+}
 ${Object.entries(PRESETS).map(([preset, tokens]) => `
 ${ROOT}[data-cx-ext-hdd-fairy-preset="${preset}"] {${declarations(tokens)}}
 ${Object.keys(SCOPES).map((panel) => `${ROOT}[data-hf-panel-${panel}="1"][data-hf-preset-${panel}="${preset}"] {${declarations(tokens, `--hf-${panel}-`)}}`).join('\n')}

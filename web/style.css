@@ -292,6 +292,17 @@ html:is([data-cx-ext-hdd-fairy-theme-dark], [data-cx-ext-hdd-fairy-theme-light])
   font-family: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, monospace !important;
 }
 
+/* v0.40.0+ custom interface & code fonts: honor user font selections while keeping v0.28-v0.40 defaults intact */
+html:is([data-cx-ext-hdd-fairy-theme-dark], [data-cx-ext-hdd-fairy-theme-light])[data-dsh-ui-font] {
+  --hf-font: var(--dsh-ui-font-family, var(--dsw-font-family));
+  --hf-ui-display: var(--dsh-ui-font-family, var(--dsw-font-family));
+  --hf-ui-text: var(--dsh-ui-font-family, var(--dsw-font-family));
+}
+
+html:is([data-cx-ext-hdd-fairy-theme-dark], [data-cx-ext-hdd-fairy-theme-light])[data-dsh-code-font] :is(pre, code, kbd, samp) {
+  font-family: var(--ds-font-family-code, "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, monospace) !important;
+}
+
 html:is([data-cx-ext-hdd-fairy-theme-dark], [data-cx-ext-hdd-fairy-theme-light]) [data-chat-flow-kind^="assistant"] :is([data-slot="conversation.chat.node"], [data-selection-answer]) > [class*="_root"] > [class*="_body"],
 html:is([data-cx-ext-hdd-fairy-theme-dark], [data-cx-ext-hdd-fairy-theme-light]) [data-composer-card] :is([role="textbox"], input, textarea) {
   font-family: var(--dsw-font-family) !important;
